@@ -1,0 +1,2730 @@
+{
+ "app_notifications": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "type",
+    "type": "varchar(60)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "title",
+    "type": "varchar(160)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "data",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "dedupe_key",
+    "type": "varchar(120)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "read_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   }
+  ],
+  "uniques": [
+   [
+    "user_id",
+    "dedupe_key"
+   ]
+  ]
+ },
+ "audit_logs": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "action",
+    "type": "varchar(80)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "auditable_type",
+    "type": "varchar(80)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "auditable_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "old_values",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "new_values",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "ip_address",
+    "type": "varchar(45)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_agent",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": []
+ },
+ "bookings": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "vehicle_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "pickup_date",
+    "type": "date",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "start_location",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "destination",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "start_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "start_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "dest_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "dest_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "round_trip",
+    "type": "tinyint(1)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "route_distance_km",
+    "type": "decimal(9,2)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "route_duration_min",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "route_polyline",
+    "type": "mediumtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "route_provider",
+    "type": "varchar(20)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "purpose",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "notes",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "contact_phone",
+    "type": "varchar(30)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "approved_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "decided_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "rejection_reason",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "cancelled_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "cancel_reason",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "finished_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "detail_purged_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "vehicle_name_snapshot",
+    "type": "varchar(160)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "plate_snapshot",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "approved_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   },
+   {
+    "col": "vehicle_id",
+    "ref_table": "vehicles",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   }
+  ],
+  "uniques": []
+ },
+ "booking_destination_changes": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "from_place",
+    "type": "varchar(200)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "from_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "from_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "previous_destination",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "previous_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "previous_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "new_destination",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "new_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "new_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "reason",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "route_distance_km",
+    "type": "decimal(8,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": []
+ },
+ "booking_status_histories": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "from_status",
+    "type": "varchar(20)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "to_status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "changed_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "note",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "changed_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": []
+ },
+ "device_tokens": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "token_hash",
+    "type": "char(64)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "token",
+    "type": "text",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "platform",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "device_name",
+    "type": "varchar(80)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_seen_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "revoked_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   }
+  ],
+  "uniques": [
+   [
+    "token_hash"
+   ]
+  ]
+ },
+ "failed_jobs": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "uuid",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "connection",
+    "type": "text",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "queue",
+    "type": "text",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "payload",
+    "type": "longtext",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "exception",
+    "type": "longtext",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "failed_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": [
+   [
+    "uuid"
+   ]
+  ]
+ },
+ "frequent_destinations": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "lat",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "lng",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "place_key",
+    "type": "varchar(32)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "use_count",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_used_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   }
+  ],
+  "uniques": [
+   [
+    "user_id",
+    "place_key"
+   ]
+  ]
+ },
+ "integration_logs": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "channel",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "operation",
+    "type": "varchar(60)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(10)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "http_status",
+    "type": "smallint(5) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "duration_ms",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "message",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "context",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": []
+ },
+ "jobs": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "queue",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "payload",
+    "type": "longtext",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "attempts",
+    "type": "tinyint(3) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "reserved_at",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "available_at",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": []
+ },
+ "migrations": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "migration",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "batch",
+    "type": "int(11)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": []
+ },
+ "notification_deliveries": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "event_type",
+    "type": "varchar(60)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "channel",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "recipient",
+    "type": "varchar(190)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "payload",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "attempts",
+    "type": "smallint(5) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_error",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "provider_reference",
+    "type": "varchar(190)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "provider_response",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "dedupe_key",
+    "type": "varchar(150)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "sent_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "delivered_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "failed_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": [
+   [
+    "user_id",
+    "channel",
+    "dedupe_key"
+   ]
+  ]
+ },
+ "password_reset_tokens": {
+  "columns": [
+   {
+    "name": "email",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": true,
+    "auto": false
+   },
+   {
+    "name": "token",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": []
+ },
+ "personal_access_tokens": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "tokenable_type",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "tokenable_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "token",
+    "type": "varchar(64)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "abilities",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_used_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "expires_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": [
+   [
+    "token"
+   ]
+  ]
+ },
+ "planned_routes": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(120)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "tolerance_m",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "created_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": [
+   [
+    "booking_id"
+   ]
+  ]
+ },
+ "planned_route_points": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "planned_route_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "seq",
+    "type": "smallint(5) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "latitude",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "longitude",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "planned_route_id",
+    "ref_table": "planned_routes",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   }
+  ],
+  "uniques": [
+   [
+    "planned_route_id",
+    "seq"
+   ]
+  ]
+ },
+ "push_subscriptions": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "endpoint_hash",
+    "type": "varchar(64)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "endpoint",
+    "type": "text",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "p256dh",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "auth",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_agent",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_success_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "failure_count",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   }
+  ],
+  "uniques": [
+   [
+    "endpoint_hash"
+   ]
+  ]
+ },
+ "system_settings": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "key",
+    "type": "varchar(80)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": [
+   [
+    "key"
+   ]
+  ]
+ },
+ "trip_alerts": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "type",
+    "type": "varchar(30)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "severity",
+    "type": "varchar(10)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "vehicle_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "incident_key",
+    "type": "varchar(150)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "started_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_seen_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "resolved_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "resolution",
+    "type": "varchar(10)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "latitude",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "longitude",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "details",
+    "type": "longtext",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "phone_alarm_due_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "phone_alarm_count",
+    "type": "smallint(5) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "driver_ack_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "driver_note",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "snoozed_until",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "notified_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "acknowledged_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "acknowledged_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "handled_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "handling_note",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "acknowledged_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "handled_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "vehicle_id",
+    "ref_table": "vehicles",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   }
+  ],
+  "uniques": [
+   [
+    "incident_key"
+   ]
+  ]
+ },
+ "trip_alert_events": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "trip_alert_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "action",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "note",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "trip_alert_id",
+    "ref_table": "trip_alerts",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": []
+ },
+ "trip_locations": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "latitude",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "longitude",
+    "type": "decimal(10,7)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "accuracy_m",
+    "type": "decimal(7,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "speed_kph",
+    "type": "decimal(6,2)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "recorded_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "received_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   }
+  ],
+  "uniques": [
+   [
+    "booking_id",
+    "recorded_at"
+   ]
+  ]
+ },
+ "trip_tracks": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "user_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "vehicle_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "state",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "motion",
+    "type": "varchar(10)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "has_departed",
+    "type": "tinyint(1)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "opened_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "started_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_point_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_seen_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_speed_kph",
+    "type": "decimal(6,2)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "last_accuracy_m",
+    "type": "decimal(7,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "distance_to_dest_m",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "stopped_since",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "location_off_since",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "ended_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "ended_reason",
+    "type": "varchar(20)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "user_id",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   },
+   {
+    "col": "vehicle_id",
+    "ref_table": "vehicles",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   }
+  ],
+  "uniques": [
+   [
+    "booking_id"
+   ]
+  ]
+ },
+ "users": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "name",
+    "type": "varchar(120)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "email",
+    "type": "varchar(150)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(30)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "whatsapp_number",
+    "type": "varchar(20)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "whatsapp_opt_in_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "email_notifications",
+    "type": "tinyint(1)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "push_notifications",
+    "type": "tinyint(1)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "employee_id",
+    "type": "varchar(40)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "password",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "role",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "is_active",
+    "type": "tinyint(1)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "approval_status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "registered_via",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "email_verified_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "approved_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "approved_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "rejection_reason",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "remember_token",
+    "type": "varchar(100)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": [
+   [
+    "email"
+   ],
+   [
+    "employee_id"
+   ]
+  ]
+ },
+ "vehicles": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "brand",
+    "type": "varchar(60)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "model",
+    "type": "varchar(80)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "license_plate",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "year",
+    "type": "smallint(5) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "color",
+    "type": "varchar(40)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "seats",
+    "type": "tinyint(3) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "fuel_type",
+    "type": "varchar(30)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(20)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [],
+  "uniques": [
+   [
+    "license_plate"
+   ]
+  ]
+ },
+ "vehicle_checkins": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "performed_by",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "returned_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "qr_verified_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "qr_lat",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "qr_lng",
+    "type": "decimal(10,7)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "qr_distance_m",
+    "type": "int(10) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "qr_location_ok",
+    "type": "tinyint(1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "odometer_end",
+    "type": "decimal(10,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "distance_km",
+    "type": "decimal(10,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "verified_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "verified_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "odometer_corrected_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "correction_note",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "odometer_corrected_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "performed_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   },
+   {
+    "col": "verified_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": [
+   [
+    "booking_id"
+   ]
+  ]
+ },
+ "vehicle_checkouts": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "performed_by",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "picked_up_at",
+    "type": "datetime",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "odometer_start",
+    "type": "decimal(10,1)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "verified_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "verified_at",
+    "type": "datetime",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "odometer_corrected_by",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "correction_note",
+    "type": "varchar(500)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "odometer_corrected_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   },
+   {
+    "col": "performed_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   },
+   {
+    "col": "verified_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "SET NULL"
+   }
+  ],
+  "uniques": [
+   [
+    "booking_id"
+   ]
+  ]
+ },
+ "vehicle_photos": {
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": true,
+    "auto": true
+   },
+   {
+    "name": "booking_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "vehicle_id",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "checkout_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "checkin_id",
+    "type": "bigint(20) unsigned",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "type",
+    "type": "varchar(30)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "path",
+    "type": "varchar(255)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "original_name",
+    "type": "varchar(255)",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "mime",
+    "type": "varchar(60)",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "size_bytes",
+    "type": "int(10) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "uploaded_by",
+    "type": "bigint(20) unsigned",
+    "null": false,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": true,
+    "pk": false,
+    "auto": false
+   }
+  ],
+  "fks": [
+   {
+    "col": "booking_id",
+    "ref_table": "bookings",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "checkin_id",
+    "ref_table": "vehicle_checkins",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "checkout_id",
+    "ref_table": "vehicle_checkouts",
+    "ref_col": "id",
+    "on_delete": "CASCADE"
+   },
+   {
+    "col": "uploaded_by",
+    "ref_table": "users",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   },
+   {
+    "col": "vehicle_id",
+    "ref_table": "vehicles",
+    "ref_col": "id",
+    "on_delete": "RESTRICT"
+   }
+  ],
+  "uniques": []
+ }
+}

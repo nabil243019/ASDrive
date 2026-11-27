@@ -1,0 +1,13 @@
+PASS masuk: tema gelap dari penyimpanan rgb(18, 18, 20)
+PASS masuk: tema terang rgb(250, 247, 244)
+PASS panel: pilih Gelap 
+PASS panel: tema gelap bertahan setelah muat ulang 
+PASS panel: halaman lain tetap gelap 
+PASS panel: pilih Terang 
+PASS API daftar sudah dihapus (404) 404
+PASS halaman masuk admin tanpa tombol daftar 
+PASS admin membuat akun karyawan http://127.0.0.1:8000/admin/pengguna
+PASS akun buatan admin langsung bisa masuk + token 200 {"token":"1|h39QyW1gi3os7aDnmNggthO6mn7UQKyNV379ANB66549ce68","token_type":"Bearer","expires_at":"2026-12-03 14:31:16","
+PASS daftar kendaraan dari basis data 200
+PASS tidak ada galat JS []
+12 / 12 lulus

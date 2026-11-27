@@ -1,0 +1,26 @@
+# Verifikasi data awal (MariaDB 10.11 kosong -> php artisan migrate --seed --force -> login ke tiap akun lewat server)
+18 akun valid di CSV (3 admin, 15 karyawan).
+Selesai: 18 akun dibuat.
+role       n
+admin      3
+technician 15
+kendaraan  0
+OK    UAS-26-037 Putri Aulia Rahma        Admin -> /admin
+OK    UAS-26-010 Fidelis Bembi Wibisono   Admin -> /admin
+OK    UAS-26-008 Aris Tri Hastomo         Admin -> /admin
+OK    UAS-26-000 SECURITY POS 1           User -> /app
+OK    UAS-26-027 Audina Yolanda Putri     User -> /app
+OK    UAS-26-025 Abram H Pane             User -> /app
+OK    UAS-26-035 Gentar Bumi Garuda       User -> /app
+OK    UAS-26-033 Novibrian Henggar Pradhi User -> /app
+OK    UAS-26-019 Icha Rosmawati           User -> /app
+OK    UAS-26-028 Iffan Sukmajaya          User -> /app
+OK    UAS-26-021 Kiki Marlia              User -> /app
+OK    UAS-26-020 Leon Maruli Sihombing    User -> /app
+OK    UAS-26-022 Farandi Ferdiansyah      User -> /app
+OK    UAS-26-026 Enrico Charisma Munir    User -> /app
+OK    UAS-26-006 Shania Sylvianni Putri   User -> /app
+OK    UAS-26-024 Rahma Soraya             User -> /app
+OK    UAS-26-039 Topan Iqbal              User -> /app
+OK    UAS-26-108 Arya Nugraha             User -> /app
+gagal: 0 dari 18

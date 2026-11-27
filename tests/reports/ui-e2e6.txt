@@ -1,0 +1,36 @@
+PASS pengajuan tanggal 2026-12-10 dibuat {"data":{"id":1,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehicle":{"id":1,"brand":
+PASS pengajuan tanggal 2026-12-10 dibuat {"data":{"id":2,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehicle":{"id":2,"brand":
+PASS pengajuan tanggal 2026-12-12 dibuat {"data":{"id":3,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehicle":{"id":3,"brand":
+PASS mobil yang sudah dipesan ditolak (satu peminjam per mobil) {"message":"Kendaraan sudah diajukan Teknisi Uji untuk diambil 10 Des 2026 (menunggu persetujuan). Pilih kendaraan lain.
+PASS tidak ada FullCalendar lagi 
+PASS kisi kalender memiliki sel tanggal 
+PASS tanggal 2026-12-10 menampilkan angka 2 ['2']
+PASS angka kuning bila ada pengajuan menunggu 
+PASS hanya tanggal ambil yang ditandai (tanpa tanggal kembali): d12 angka 1, hari sesudahnya kosong 
+PASS tanggal kosong tanpa angka 
+PASS tanggal agenda berbeda kelas dari tanggal kosong 
+PASS rincian tertutup di awal 
+PASS rincian menampilkan 2 agenda 
+PASS judul rincian memuat nama bulan 
+PASS rincian memuat tombol tinjau untuk pengajuan 
+PASS tanggal terbuka punya kelas is-open + angka masih ada 
+PASS kisi memadat saat rincian terbuka 
+PASS tanggal kosong: pesan "tidak ada agenda dan data peminjaman di tanggal ini" 
+PASS hanya satu tanggal terbuka 
+PASS kembali: rincian tertutup, kisi normal 
+PASS kembali: angka notifikasi tetap ada 
+PASS Esc menutup rincian 
+PASS teknisi membatalkan dari aplikasi {"data":{"id":1,"status":{"value":"cancelled","label":"Dibatalkan","color":"secondary"},"vehicle":{"id":1,"brand":"Toyot
+PASS real-time: angka turun jadi 1 tanpa muat ulang 
+PASS real-time: rincian ikut diperbarui (1 agenda aktif) 
+PASS pembatalan masuk riwayat tanggal itu 
+PASS setelah disetujui: angka tetap 1 (sudah disetujui) 
+PASS pembatalan terakhir berhasil {"data":{"id":2,"status":{"value":"cancelled","label":"Dibatalkan","color":"secondary"},"vehicle":{"
+PASS real-time: angka hilang saat semua agenda selesai/batal 
+PASS tanggal kembali berwarna kosong 
+PASS filter kendaraan: mobil lain tanpa angka 
+PASS tanpa filter: angka kembali 
+PASS layar HP: tidak ada gulir horizontal 
+PASS tidak ada galat JS []
+
+34/34 lulus

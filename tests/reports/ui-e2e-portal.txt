@@ -1,0 +1,54 @@
+PASS HP: teknisi masuk ke /app http://127.0.0.1:8000/app
+PASS HP: menu bawah tampil, sidebar tersembunyi 
+PASS HP: tidak ada geser horizontal (beranda) 
+PASS HP: sapaan & ringkasan kendaraan 
+PASS HP: 3 kartu kendaraan hijau 
+PASS HP: pencarian menyaring kendaraan 
+PASS HP: formulir tanpa jam/tanggal kembali 
+PASS HP: tombol ajukan nonaktif sampai lengkap 
+PASS HP: tujuan terpilih dari peta 
+PASS HP: tombol ajukan aktif setelah lengkap 
+PASS HP: formulir pinjam tanpa geser horizontal 
+PASS HP: pengajuan terkirim, status Menunggu 1
+PASS HP: tanpa tanggal kembali di rincian 
+PASS HP (orang lain): kartu merah + peminjam + tanggal Mitsubishi Xpander | B 1002 UJI | Tidak tersedia | Teknisi Uji | Akan diambil 26 Nov 2026 · menunggu persetujuan
+PASS HP (orang lain): mobil merah tak bisa dipilih di formulir 
+PASS HP: status berubah Disetujui + tombol Ambil Kendaraan 
+PASS HP: tombol kirim nonaktif sebelum foto 
+PASS HP: foto dari kamera tampil sebagai pratinjau + tombol Foto Ulang 
+PASS HP: foto terkirim, diminta menyalakan lokasi 
+PASS HP: status Sedang Dipakai 
+PASS HP: banner pelacakan hijau "Lokasi dibagikan ke kantor" Lokasi dibagikan ke kantor · 941 m dari tujuan
+Rincian
+PASS server: pelacakan terbuka & posisi diterima 
+PASS HP (orang lain): "Dipakai sejak … belum dikembalikan" Mitsubishi Xpander | B 1002 UJI | Tidak tersedia | Teknisi Uji | Dipakai sejak 26 Nov 2026 · belum dikembalikan
+PASS ganti tujuan: titik awal otomatis dari GPS -6.58730, 106.79850 (± 10 m)
+PASS ganti tujuan: tombol aktif setelah memilih tujuan baru 
+PASS ganti tujuan: alasan opsional (boleh kosong) 
+PASS ganti tujuan: tercatat di riwayat 
+PASS server: koordinat tujuan baru tersimpan -6.6
+PASS lokasi dimatikan: peringatan tampil di halaman Izin lokasi dimatikan! Aktifkan lagi di pengaturan situs peramban.
+Nyalakan Lokasi
+PASS server: peringatan lokasi dimatikan tercatat 
+PASS lokasi menyala lagi: banner kembali hijau Lokasi dibagikan ke kantor · 1,5 km dari tujuan
+Rincian
+PASS tiba di tujuan terdeteksi (status pelacakan "arrived") arrived
+PASS tidak ada alarm/peringatan saat mobil berhenti di tujuan 
+PASS kembali: kirim nonaktif sebelum foto & QR 
+PASS kembali: masih nonaktif tanpa QR 
+PASS kembali: QR dari kamera terbaca otomatis 
+PASS kembali: berhasil, status Selesai + "QR pos satpam Terpindai" 
+PASS pelacak berhenti setelah dikembalikan 
+PASS mobil kembali hijau bagi orang lain 
+PASS admin: bukti QR pos satpam + riwayat ganti tujuan 
+PASS notifikasi terbuka 3
+PASS profil terbuka tanpa geser horizontal 
+PASS riwayat memuat peminjaman selesai 
+PASS tanpa galat JS & tanpa dialog bawaan peramban (HP) []
+PASS tablet: semua halaman tanpa geser horizontal 
+PASS tablet: navigasi sesuai ukuran (menu bawah) 
+PASS tablet: tanpa galat JS []
+PASS laptop: semua halaman tanpa geser horizontal 
+PASS laptop: navigasi sesuai ukuran (sidebar) 
+PASS laptop: tanpa galat JS []
+50 / 50 lulus

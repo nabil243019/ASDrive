@@ -1,0 +1,14 @@
+OK  dialog tampil (bukan bawaan peramban)
+OK  nada bahaya + tombol "Ya, Nonaktifkan"
+OK  pesan sesuai
+OK  Batal menutup tanpa mengirim
+OK  Esc menutup dialog
+OK  klik latar menutup dialog
+OK  Ya, Nonaktifkan benar-benar mengirim formulir
+OK  Aktifkan = nada sukses
+OK  menu bunyi tampil dengan 3 pilihan
+OK  Esc menutup menu
+OK  Matikan bunyi: ikon jadi bisu
+OK  tidak ada dialog bawaan peramban sama sekali
+OK  tanpa galat JS
+LULUS 13 GAGAL 0

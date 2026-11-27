@@ -1,0 +1,47 @@
+PASS login teknisi via API 200/200
+PASS overview: 3 kendaraan, semua tersedia [('B 1002 UJI', True), ('B 1003 UJI', True), ('B 1001 UJI', True)]
+PASS tujuan sering dipakai kosong di awal 
+PASS buat peminjaman hanya dengan tanggal ambil 201 {"data":{"id":1,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehicle":{"id":1,"brand":
+PASS tanpa pickup_date ditolak 422 422
+PASS tanggal lampau ditolak 422 422
+PASS peminjam lain ditolak 409 schedule_conflict 409 Kendaraan sudah diajukan Teknisi Uji untuk diambil 26 Nov 2026 (menunggu persetujuan). Pilih kendaraan lain.
+PASS overview untuk peminjam lain: merah + nama peminjam + tanggal {"booking_id": 1, "user": "Teknisi Uji", "is_mine": false, "status": "pending", "status_label": "Menunggu Persetujuan", "since_date": "2026-11-26", "since_label": "26 Nov 2026", "picked_up_at": null, 
+PASS overview untuk pemilik: is_mine true 
+PASS kendaraan lain tetap hijau 
+PASS pesan untuk besok pada mobil lain 201
+PASS admin menyetujui 
+PASS belum tanggal ambil: pengambilan ditolak {"message":"Kendaraan belum dapat diambil. Tanggal ambil Anda: 27 Nov 2026.","code":"booking_error"}
+PASS peminjam membatalkan pesanan yang belum diambil 200 {"data":{"id":2,"status":{"value":"cancelled","label":"Dibatalkan","color":"secondary"},"vehicle":{"
+PASS pengambilan tanpa foto ditolak 422 422
+PASS pengambilan dengan foto odometer 201 {"message":"Pengambilan kendaraan berhasil dicatat.","booking":{"id":1,"status":{"value":"in_use","label":"Sedang Digunakan","color":"primary"},"vehic
+PASS overview: status "dipakai" + sejak tanggal ambil {"booking_id": 1, "user": "Teknisi Uji", "is_mine": false, "status": "in_use", "status_label": "Sedang Digunakan", "since_date": "2026-11-26", "since_label": "26 Nov 2026", "picked_up_at": "2026-11-26
+PASS peminjam lain tak boleh ganti tujuan 403
+PASS ganti tujuan tanpa alasan (opsional) 200 {"message":"Tujuan berhasil diganti.","booking":{"id":1,"status":{"value":"in_use","label":"Sedang Digunakan","color":"primary"},"vehicle":{"id":1,"brand":"Toyo
+PASS ganti tujuan dengan alasan 200
+PASS alasan >255 karakter ditolak 
+PASS tujuan terbaru tersimpan Kantor Cabang Bekasi
+PASS tujuan sering dipakai memuat tujuan pesanan awal ['Kantor Cabang Bekasi', 'Kantor Cabang Depok', 'PT Mitra Sejahtera, Bogor']
+PASS hapus tujuan dari daftar 
+PASS admin: riwayat ganti tujuan tampil (lama→baru + alasan) 
+PASS admin: belum dikembalikan 
+PASS kembali tanpa QR ditolak (422 qr_token) 422
+PASS QR salah ditolak dengan pesan Indonesia {"message":"Kode QR tidak dikenali. Pindai QR resmi ASDrive yang ada di pos satpam kantor.","errors":{"qr_token":["Kode QR tidak dikenali. Pindai QR resmi ASDri
+PASS kembali tanpa foto ditolak (odometer_photo) 422
+PASS setelah percobaan gagal, mobil masih merah 
+PASS kembali dengan foto + QR benar 201 {"message":"Pengembalian kendaraan berhasil dicatat. QR kantor terverifikasi.","booking":{"id":1,"status":{"value":"completed","label":"Selesai","color":"info"}
+PASS setelah kembali, mobil hijau lagi 
+PASS peminjam lain kini bisa memesan 201
+PASS admin: "QR pos satpam terpindai" + di kantor 
+PASS halaman QR memuat gambar QR (svg) 
+PASS menu "QR Pengembalian" ada di sidebar 
+PASS konfirmasi buat ulang memakai dialog ASDrive (bukan bawaan peramban) 
+PASS Batal: kode QR tidak berubah 
+PASS QR lama berhenti berlaku setelah dibuat ulang 
+PASS dasbor tanpa kartu "Sedang berhenti" & "Peringatan terbuka" 
+PASS Lacak Kendaraan tanpa kartu "Sedang berhenti" & "Peringatan terbuka" 
+PASS Lacak Kendaraan tanpa pengingat/berhenti lama 
+PASS retensi: foto odometer dihapus setelah 7 hari 2->0 | Peminjaman diproses: 1, foto: 2, titik lokasi: 0, peringatan: 0 (dihapus)
+PASS admin: ringkasan tetap + keterangan detail dihapus 
+PASS API: penanda detail_purged {'detail_purged': True}
+PASS tanpa galat JS []
+46 / 46 lulus

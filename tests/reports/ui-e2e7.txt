@@ -1,0 +1,57 @@
+PASS pengajuan 1 dibuat {"data":{"id":1,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehic
+PASS pengajuan 2 dibuat {"data":{"id":2,"status":{"value":"pending","label":"Menunggu Persetujuan","color":"warning"},"vehic
+PASS pengajuan 3 dibuat 
+PASS pembatalan 
+PASS urutan bagian dasbor: Perlu Perhatian > Status Kendaraan > Aktivitas ['PERLU PERHATIAN', 'STATUS KENDARAAN', 'AKTIVITAS']
+PASS 3 kartu perhatian dan 6 kartu armada 
+PASS kartu armada sebaris (1 baris di layar lebar) dan sama tinggi ({321}, {128})
+PASS kartu perhatian sebaris dan sama tinggi ({188}, {85})
+PASS grafik dan aktivitas sama tinggi 
+PASS angka hitung-naik berakhir tepat pada nilai sebenarnya 
+PASS 1 kendaraan sedang dipesan terlihat di angka 
+PASS tanpa gulir horizontal (1440) 
+PASS tanpa gulir horizontal (1024) 
+PASS tanpa gulir horizontal (768) 
+PASS tanpa gulir horizontal (390) 
+PASS isi halaman beranimasi (ad-rise) ad-rise
+PASS "kurangi gerakan": animasi dimatikan dan angka langsung tampil 
+PASS tombol kirim menampilkan spinner saat memproses 
+PASS bilah kemajuan atas aktif 
+PASS kirim ganda saat sedang memproses dicegah 
+PASS penangan lain yang membatalkan kirim: tidak ada spinner 
+PASS [riwayat] nama berkas .xlsx berawalan asdrive-laporan asdrive-laporan-riwayat-20261126-143252.xlsx
+PASS [riwayat] judul kolom sama dengan tabel di layar (('ID Pesanan', 'Karyawan', 'Kendaraan', 'Nomor Polisi', 'Tujuan', 'Tanggal Ambil', 'Pengambilan Aktual', 'Pengembalian Aktual', 'Odometer Awal (km)', 'Odometer Akhir (km)', 'Jarak Tempuh (km)', 'Jarak Rute (km)', 'Pulang-Pergi', 'Verifikasi QR Kantor', 'Jumlah Ganti Tujuan', 'Status'), ['ID PESANAN', 'KARYAWAN', 'KENDARAAN', 'NOMOR POLISI', 'TUJUAN', 'TANGGAL AMBIL', 'PENGAMBILAN AKTUAL', 'PENGEMBALIAN AKTUAL', 'ODOMETER AWAL (KM)', 'ODOMETER AKHIR (KM)', 'JARAK TEMPUH (KM)', 'JARAK RUTE (KM)', 'PULANG-PERGI', 'VERIFIKASI QR KANTOR', 'JUMLAH GANTI TUJUAN', 'STATUS'])
+PASS [riwayat] jumlah baris data = jumlah di layar (3) (3, 3)
+PASS [riwayat] lembar Ringkasan ada, judul dibekukan 
+PASS [riwayat] tombol kembali normal + toast sukses 
+PASS riwayat memuat 3 pesanan nyata 
+PASS riwayat: nama karyawan dan nomor polisi terisi 
+PASS [riwayat-filter] nama berkas .xlsx berawalan asdrive-laporan asdrive-laporan-riwayat-20261126-143253.xlsx
+PASS [riwayat-filter] judul kolom sama dengan tabel di layar (('ID Pesanan', 'Karyawan', 'Kendaraan', 'Nomor Polisi', 'Tujuan', 'Tanggal Ambil', 'Pengambilan Aktual', 'Pengembalian Aktual', 'Odometer Awal (km)', 'Odometer Akhir (km)', 'Jarak Tempuh (km)', 'Jarak Rute (km)', 'Pulang-Pergi', 'Verifikasi QR Kantor', 'Jumlah Ganti Tujuan', 'Status'), ['ID PESANAN', 'KARYAWAN', 'KENDARAAN', 'NOMOR POLISI', 'TUJUAN', 'TANGGAL AMBIL', 'PENGAMBILAN AKTUAL', 'PENGEMBALIAN AKTUAL', 'ODOMETER AWAL (KM)', 'ODOMETER AKHIR (KM)', 'JARAK TEMPUH (KM)', 'JARAK RUTE (KM)', 'PULANG-PERGI', 'VERIFIKASI QR KANTOR', 'JUMLAH GANTI TUJUAN', 'STATUS'])
+PASS [riwayat-filter] jumlah baris data = jumlah di layar (1) (1, 1)
+PASS [riwayat-filter] lembar Ringkasan ada, judul dibekukan 
+PASS [riwayat-filter] tombol kembali normal + toast sukses 
+PASS filter status: hanya yang dibatalkan [(2, 'Teknisi Dua', 'Mitsubishi Xpander', 'B 1002 UJI', 'Lokasi Uji', '30/11/2026', None, None, None, None, None, None, 'Tidak', None, 0, 'Dibatalkan')]
+PASS [pembatalan] nama berkas .xlsx berawalan asdrive-laporan asdrive-laporan-pembatalan-20261126-143254.xlsx
+PASS [pembatalan] judul kolom sama dengan tabel di layar (('ID Pesanan', 'Karyawan', 'Kendaraan', 'Nomor Polisi', 'Tanggal Ambil', 'Status', 'Alasan', 'Diproses Pada'), ['ID PESANAN', 'KARYAWAN', 'KENDARAAN', 'NOMOR POLISI', 'TANGGAL AMBIL', 'STATUS', 'ALASAN', 'DIPROSES PADA'])
+PASS [pembatalan] jumlah baris data = jumlah di layar (1) (1, 1)
+PASS [pembatalan] lembar Ringkasan ada, judul dibekukan 
+PASS [pembatalan] tombol kembali normal + toast sukses 
+PASS pembatalan memuat alasan 
+PASS [penggunaan] nama berkas .xlsx berawalan asdrive-laporan asdrive-laporan-penggunaan-20261126-143255.xlsx
+PASS [penggunaan] judul kolom sama dengan tabel di layar (('Kendaraan', 'Nomor Polisi', 'Jumlah Perjalanan', 'Total Jarak Tempuh (km)'), ['KENDARAAN', 'NOMOR POLISI', 'JUMLAH PERJALANAN', 'TOTAL JARAK TEMPUH (KM)'])
+PASS [penggunaan] jumlah baris data = jumlah di layar (0) (0, 0)
+PASS [penggunaan] lembar Ringkasan ada, judul dibekukan 
+PASS [penggunaan] tombol kembali normal + toast sukses 
+PASS [riwayat-tanggal] nama berkas .xlsx berawalan asdrive-laporan asdrive-laporan-riwayat-20261126-143256.xlsx
+PASS [riwayat-tanggal] judul kolom sama dengan tabel di layar (('ID Pesanan', 'Karyawan', 'Kendaraan', 'Nomor Polisi', 'Tujuan', 'Tanggal Ambil', 'Pengambilan Aktual', 'Pengembalian Aktual', 'Odometer Awal (km)', 'Odometer Akhir (km)', 'Jarak Tempuh (km)', 'Jarak Rute (km)', 'Pulang-Pergi', 'Verifikasi QR Kantor', 'Jumlah Ganti Tujuan', 'Status'), ['ID PESANAN', 'KARYAWAN', 'KENDARAAN', 'NOMOR POLISI', 'TUJUAN', 'TANGGAL AMBIL', 'PENGAMBILAN AKTUAL', 'PENGEMBALIAN AKTUAL', 'ODOMETER AWAL (KM)', 'ODOMETER AKHIR (KM)', 'JARAK TEMPUH (KM)', 'JARAK RUTE (KM)', 'PULANG-PERGI', 'VERIFIKASI QR KANTOR', 'JUMLAH GANTI TUJUAN', 'STATUS'])
+PASS [riwayat-tanggal] jumlah baris data = jumlah di layar (1) (1, 1)
+PASS [riwayat-tanggal] lembar Ringkasan ada, judul dibekukan 
+PASS [riwayat-tanggal] tombol kembali normal + toast sukses 
+PASS filter tanggal membatasi baris 1
+PASS rentang tanggal terbalik: toast galat tampil ['Tanggal akhir tidak boleh lebih awal dari tanggal awal.']
+PASS rentang tanggal terbalik: tidak ada berkas diunduh 
+PASS teknisi tidak dapat mengekspor 401
+PASS tidak ada galat JS []
+
+55/55 lulus

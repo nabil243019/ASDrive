@@ -1,0 +1,28 @@
+PASS formulir tanpa kolom jam/tanggal kembali 
+PASS kolom tanggal ambil tidak memuat jam 
+PASS dropdown kendaraan: merek, model, plat + penanda hijau ['— Pilih kendaraan terdaftar —', '🟢 Mitsubishi Xpander — B 1002 UJI', '🟢 Suzuki APV — B 1003 UJI', '🟢 Toyota Avanza — B 1001 UJI']
+PASS buat peminjaman (tanggal saja) Pesanan berhasil dibuat. 0/admin/peminjaman/1
+PASS kendaraan yang dipesan berubah merah & nonaktif di dropdown [{'dis': True, 't': '🔴 Mitsubishi Xpander — B 1002 UJI (tidak tersedia)', 'n': 'Diajukan Teknisi Dua untuk diambil 29 Nov 2026 (menunggu persetujuan).'}]
+PASS keterangan merah menyebut peminjam & tanggal Diajukan Teknisi Dua untuk diambil 29 Nov 2026 (menunggu persetujuan).
+PASS memilih mobil merah: tombol ajukan mati + alasan tampil Diajukan Teknisi Dua untuk diambil 29 Nov 2026 (menunggu persetujuan).
+PASS server menolak mobil yang sedang dipesan Kendaraan sudah diajukan Teknisi Dua untuk diambil 29 Nov 2026 (menunggu persetujuan). Pilih kendaraan lain.
+PASS setujui peminjaman Pesanan disetujui.
+PASS rincian: tanpa jam & tanpa tanggal kembali 
+PASS modal ubah tanggal hanya punya tanggal ambil 
+PASS ubah tanggal ambil Tanggal ambil pesanan diperbarui.
+PASS tolak peminjaman Pesanan ditolak.
+PASS setelah ditolak, mobilnya hijau lagi (tersisa 2 hijau) 2
+PASS tombol ganti kendaraan ada 
+PASS tambah kendaraan Kendaraan Daihatsu Gran Max — B 7777 UJI berhasil ditambahkan.
+PASS tambah pengguna Akun Teknisi Baru berhasil dibuat.
+PASS pengaturan memuat masa simpan 7 hari & tanpa pengingat/perpanjangan/jeda 
+PASS pengaturan tidak lagi memuat pengingat/jeda/tambah waktu []
+PASS simpan pengaturan Pengaturan berhasil disimpan.
+PASS ekspor xlsx valid asdrive-laporan-riwayat-20261126-143043.xlsx
+PASS catatan log terisi 10 baris
+PASS riwayat notifikasi terbuka 
+PASS nama produk ASDrive di tajuk panel Riwayat Notifikasi · ASDrive
+PASS tidak ada tulisan ADRIVE lama di halaman 
+JS errors: []
+PASS tanpa galat JS 
+26 / 26 lulus

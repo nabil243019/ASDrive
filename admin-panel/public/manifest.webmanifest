@@ -1,0 +1,16 @@
+{
+  "name": "ASDrive - Peminjaman Kendaraan",
+  "short_name": "ASDrive",
+  "description": "Aplikasi peminjaman kendaraan perusahaan PT Usaha Adi Sanggoro (ASNET).",
+  "lang": "id",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f4",
+  "theme_color": "#fc5f00",
+  "icons": [
+    { "src": "/img/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

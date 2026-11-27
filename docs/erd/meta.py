@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""Keterangan (Bahasa Indonesia) tiap tabel ASDrive. Dipakai pembuat diagram dan kamus data.
+Struktur tabel/kolom/relasi TIDAK ditulis di sini: dibaca dari schema.json (hasil ekstraksi database asli)."""
+
+# Kelompok (domain): kunci, judul, warna (header tabel), keterangan singkat, urutan tabel
+DOMAINS = [
+    ("pengguna", "Pengguna & Akses", "#2F6FDE",
+     "Akun yang dapat masuk (administrator, karyawan/teknisi), perangkat/peramban yang terhubung, dan tujuan yang sering dipakai tiap pengguna.",
+     ["users", "personal_access_tokens", "password_reset_tokens", "device_tokens", "push_subscriptions", "frequent_destinations"]),
+    ("peminjaman", "Peminjaman Kendaraan", "#E55600",
+     "Inti sistem: pengajuan peminjaman (hanya tanggal ambil), riwayat status, riwayat ganti tujuan, dan rute yang direncanakan.",
+     ["bookings", "booking_status_histories", "booking_destination_changes", "planned_routes", "planned_route_points"]),
+    ("inspeksi", "Pengambilan & Pengembalian", "#16A370",
+     "Bukti serah terima kendaraan: catatan pengambilan, pengembalian (foto odometer + QR pos satpam), dan foto.",
+     ["vehicle_checkouts", "vehicle_checkins", "vehicle_photos"]),
+    ("armada", "Kendaraan & Pelacakan", "#7A4FD6",
+     "Data kendaraan serta pelacakan perjalanan dari lokasi ponsel peminjam: status pelacakan, titik lokasi, dan peringatan perjalanan.",
+     ["vehicles", "trip_tracks", "trip_locations", "trip_alerts", "trip_alert_events"]),
+    ("notifikasi", "Notifikasi", "#C2830A",
+     "Notifikasi dalam aplikasi/panel dan catatan pengiriman (email, push, WhatsApp).",
+     ["app_notifications", "notification_deliveries"]),
+    ("sistem", "Sistem & Pendukung", "#5B6573",
+     "Jejak audit, log integrasi, pengaturan aplikasi, antrean pekerjaan, dan riwayat migrasi. Berdiri sendiri.",
+     ["audit_logs", "integration_logs", "system_settings", "jobs", "failed_jobs", "migrations"]),
+]
+
+# tabel -> (judul Indonesia, status, keterangan)
+# status: "aktif" | "sistem" | "tidur"
+TABLES = {
+    "users": ("Pengguna", "aktif",
+              "Semua akun: administrator dan karyawan/teknisi. Akun hanya dibuat oleh administrator (tidak ada pendaftaran mandiri). "
+              "Peran dibedakan oleh kolom role (admin, technician). Akun nonaktif tidak bisa masuk (is_active = 0)."),
+    "personal_access_tokens": ("Token Akses API", "sistem",
+              "Token Sanctum untuk klien API (portal web memakai sesi, bukan token). Relasinya polimorfik (tokenable_type + tokenable_id menunjuk ke users), "
+              "jadi tidak memiliki kunci asing di database."),
+    "password_reset_tokens": ("Token Atur Ulang Sandi", "sistem",
+              "Token sementara untuk fitur Lupa kata sandi. Dikunci oleh email; tidak ada kunci asing."),
+    "device_tokens": ("Token Perangkat (FCM)", "aktif",
+              "Token Firebase (FCM) untuk klien mobile bila suatu saat dipasang. Aplikasi web teknisi memakai Web Push (push_subscriptions)."),
+    "push_subscriptions": ("Langganan Web Push", "aktif",
+              "Langganan Web Push peramban (administrator di panel, teknisi di aplikasi web /app)."),
+    "bookings": ("Peminjaman", "aktif",
+              "Satu baris = satu pengajuan peminjaman. Menyimpan tanggal ambil (tanpa jam dan tanpa tanggal kembali: kendaraan terpakai sampai dikembalikan), tujuan, rute, status, dan keputusan administrator; finished_at dan detail_purged_at dipakai retensi 7 hari. "
+              "Nama dan plat kendaraan disalin ke vehicle_name_snapshot dan plate_snapshot agar riwayat tetap benar bila data kendaraan berubah."),
+    "booking_status_histories": ("Riwayat Status Peminjaman", "aktif",
+              "Jejak setiap perubahan status peminjaman (dari status apa ke status apa, oleh siapa, kapan)."),
+    "booking_destination_changes": ("Riwayat Ganti Tujuan", "aktif",
+              "Setiap kali peminjam mengganti tujuan di tengah perjalanan: titik awal (posisi GPS saat itu), tujuan lama, tujuan baru, "
+              "alasan (opsional), dan jarak rute baru."),
+    "frequent_destinations": ("Tujuan yang Sering Dipakai", "aktif",
+              "Riwayat tujuan per pengguna (nama, koordinat, jumlah pemakaian, terakhir dipakai) untuk pilihan cepat saat meminjam. "
+              "Tempat yang sama (koordinat dibulatkan ±100 m) hanya tercatat satu kali. Tidak ikut dihapus oleh retensi 7 hari."),
+    "planned_routes": ("Rute Direncanakan", "aktif",
+              "Rute yang digambar administrator untuk satu peminjaman (relasi 1 : 1 dengan peminjaman)."),
+    "planned_route_points": ("Titik Rute", "aktif",
+              "Titik-titik koordinat berurutan (seq) yang membentuk satu rute direncanakan."),
+    "vehicle_checkouts": ("Pengambilan Kendaraan", "aktif",
+              "Catatan saat karyawan mengambil kendaraan: waktu, odometer awal, dan verifikasi administrator. Satu peminjaman paling banyak satu pengambilan."),
+    "vehicle_checkins": ("Pengembalian Kendaraan", "aktif",
+              "Catatan saat kendaraan dikembalikan: waktu, odometer akhir, jarak tempuh, bukti pemindaian QR di pos satpam (waktu, posisi, jarak ke kantor), dan verifikasi. Satu peminjaman paling banyak satu pengembalian."),
+    "vehicle_photos": ("Foto Kendaraan", "aktif",
+              "Foto bukti (odometer awal/akhir, kondisi, kerusakan). Foto odometer awal boleh sudah ada sebelum pengambilan, "
+              "sehingga checkout_id dan checkin_id boleh kosong. Setelah terunggah, foto odometer terkunci."),
+    "vehicles": ("Kendaraan", "aktif",
+              "Master data kendaraan perusahaan: merek, model, plat nomor (unik), dan status (available, maintenance, inactive). "
+              "Posisi kendaraan tidak disimpan di sini: diambil dari lokasi ponsel peminjam (trip_tracks)."),
+    "trip_tracks": ("Status Pelacakan Perjalanan", "aktif",
+              "Satu baris per peminjaman yang dilacak (1:1 dengan bookings). Menyimpan status (menunggu, aktif, lokasi dimatikan, sinyal hilang, tiba, selesai), "
+              "posisi dan kecepatan terakhir, jarak ke tujuan, serta kapan kendaraan mulai berhenti atau lokasi dimatikan. Dipakai menu Lacak Kendaraan."),
+    "trip_locations": ("Titik Lokasi Ponsel", "aktif",
+              "Setiap titik lokasi yang dikirim ponsel peminjam selama peminjaman berlangsung (posisi kendaraan = posisi ponsel). Tabel terbesar; jejak dihapus 7 hari setelah peminjaman selesai (asdrive:bersihkan-riwayat)."),
+    "trip_alerts": ("Peringatan Perjalanan", "aktif",
+              "Peringatan untuk admin: lokasi dimatikan, sinyal hilang, belum menyalakan lokasi, atau pesan admin ke peminjam (mobil sekadar berhenti TIDAK membuat peringatan). "
+              "Satu peringatan terbuka per incident_key; menyimpan hitungan alarm di ponsel dan jawaban peminjam."),
+    "trip_alert_events": ("Riwayat Penanganan Peringatan", "aktif",
+              "Jejak tindakan pada tiap peringatan perjalanan (dibuat, ditangani, diselesaikan, catatan) beserta siapa pelakunya."),
+    "app_notifications": ("Notifikasi Dalam Aplikasi", "aktif",
+              "Notifikasi yang tampil di aplikasi dan di lonceng panel admin. read_at kosong = belum dibaca."),
+    "notification_deliveries": ("Catatan Pengiriman Notifikasi", "aktif",
+              "Setiap upaya kirim notifikasi per saluran (email, push, WhatsApp): status, jumlah percobaan, dan galat terakhir."),
+    "audit_logs": ("Jejak Audit", "sistem",
+              "Catatan tindakan penting administrator (siapa, apa, nilai lama/baru, IP). Objek yang diubah ditunjuk polimorfik "
+              "(auditable_type + auditable_id), jadi tanpa kunci asing."),
+    "integration_logs": ("Catatan Integrasi", "sistem",
+              "Catatan panggilan ke layanan luar (email, WhatsApp, Firebase, peta) untuk halaman Status Integrasi."),
+    "system_settings": ("Pengaturan Aplikasi", "sistem",
+              "Pasangan kunci-nilai yang diubah dari menu Pengaturan Aplikasi (jeda, lokasi kantor, dan lain-lain)."),
+    "jobs": ("Antrean Pekerjaan", "sistem", "Antrean bawaan Laravel (queue:work), mis. pengiriman notifikasi."),
+    "failed_jobs": ("Pekerjaan Gagal", "sistem", "Pekerjaan antrean yang gagal dijalankan, untuk ditinjau atau dicoba ulang."),
+    "migrations": ("Riwayat Migrasi", "sistem", "Daftar migrasi database yang sudah dijalankan. Jangan diubah manual."),
+}
+
+# Catatan kolom penting (tabel.kolom -> keterangan singkat), tampil di kamus data
+COLUMN_NOTES = {
+    "users.role": "admin = administrator; technician = karyawan/teknisi pengguna aplikasi.",
+    "users.is_active": "0 = akun nonaktif, tidak bisa masuk.",
+    "users.employee_id": "KOLOM LAMA: tidak ditampilkan lagi di aplikasi. Masih ada di tabel dan panel admin.",
+    "users.approval_status": "KOLOM LAMA dari masa pendaftaran mandiri. Akun buatan administrator selalu 'approved'.",
+    "users.registered_via": "KOLOM LAMA: selalu 'admin' sejak tidak ada pendaftaran mandiri.",
+    "users.approved_by": "KOLOM LAMA: tidak memiliki kunci asing di database (hanya angka id pengguna).",
+    "users.approved_at": "KOLOM LAMA dari masa pendaftaran mandiri.",
+    "users.rejection_reason": "KOLOM LAMA dari masa pendaftaran mandiri.",
+    "users.whatsapp_number": "KOLOM LAMA: opsi WhatsApp sudah dihapus dari aplikasi.",
+    "users.whatsapp_opt_in_at": "KOLOM LAMA: opsi WhatsApp sudah dihapus dari aplikasi.",
+    "users.push_notifications": "Selalu dianggap aktif (notifikasi push wajib); nilai kolom diabaikan.",
+    "bookings.status": "pending, approved, rejected, cancelled, in_use, completed. (Status lama 'late' dikonversi menjadi in_use.)",
+    "bookings.pickup_date": "Tanggal ambil saja (tanpa jam). Tidak ada tanggal kembali: kendaraan terpakai sampai dikembalikan.",
+    "bookings.finished_at": "Kapan peminjaman berakhir (selesai/batal/ditolak); patokan retensi 7 hari.",
+    "bookings.detail_purged_at": "Terisi bila foto dan jejak lokasi peminjaman ini sudah dihapus (ringkasan baris tetap ada).",
+    "vehicle_checkins.qr_verified_at": "Waktu QR pos satpam dipindai. Kosong = data lama sebelum ada QR.",
+    "vehicle_checkins.qr_location_ok": "1 = posisi ponsel saat memindai masih dalam radius kantor (bendera informasi, tidak memblokir).",
+    "frequent_destinations.place_key": "Kunci tempat: koordinat dibulatkan ±100 m agar tempat yang sama tidak dobel.",
+    "bookings.round_trip": "Pengajuan dari aplikasi selalu dihitung pulang-pergi.",
+    "bookings.start_lat": "Titik awal tetap: selalu diisi server dari lokasi kantor (Pengaturan Aplikasi).",
+    "bookings.approved_by": "Administrator yang memutuskan (menyetujui atau menolak).",
+    "bookings.vehicle_name_snapshot": "Salinan nama kendaraan saat peminjaman dibuat.",
+    "bookings.plate_snapshot": "Salinan plat saat peminjaman dibuat.",
+    "vehicle_photos.type": "odometer_start, odometer_end, condition_start, condition_end, damage.",
+    "vehicles.status": "available, maintenance, inactive. Status 'sedang dipakai' atau 'dipesan' dihitung dari peminjaman, bukan disimpan di sini.",
+    "vehicles.license_plate": "Unik: tidak boleh ada dua kendaraan dengan plat sama.",
+    "trip_tracks.state": "waiting, active, location_off, signal_lost, arrived, ended.",
+    "trip_tracks.motion": "moving atau stopped (dihitung server dari titik lokasi terakhir).",
+    "trip_tracks.has_departed": "1 setelah kendaraan menjauh dari titik awal; aturan 'berhenti terlalu lama' baru berlaku sesudahnya.",
+    "trip_tracks.ended_reason": "arrived (tiba di tujuan), returned (kendaraan dikembalikan), manual (diakhiri admin).",
+    "trip_alerts.type": "location_off, signal_lost, not_started, admin_ping. (long_stop lama sudah ditutup oleh migrasi.)",
+    "trip_alerts.status": "open, acknowledged, resolved.",
+    "trip_alerts.severity": "info, warning, critical. Naik ke critical bila alarm di ponsel diabaikan.",
+    "trip_alerts.incident_key": "Unik: mencegah peringatan ganda untuk kejadian yang sama.",
+    "trip_alerts.phone_alarm_count": "Berapa kali alarm dibunyikan di ponsel peminjam.",
+    "trip_locations.speed_kph": "Perkiraan kecepatan dari ponsel (bukan spidometer kendaraan).",
+    "notification_deliveries.channel": "database, email, push, whatsapp, webpush.",
+    "notification_deliveries.status": "queued, sending, sent, delivered, failed, skipped.",
+    "notification_deliveries.dedupe_key": "Kunci pencegah pengiriman ganda (unik bersama user dan saluran).",
+    "app_notifications.dedupe_key": "Kunci pencegah notifikasi ganda (unik bersama user).",
+}

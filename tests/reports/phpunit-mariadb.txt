@@ -1,0 +1,289 @@
+# PHPUnit (MariaDB 10.11) — 2026-11-26 14:43 WIB
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\BookingLifecycleTest::test_transisi_status_tidak_sah_ditolak(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   PASS  Tests\Unit\WebPushCryptoTest
+  ✓ enkripsi cocok dengan vektor rfc 8291
+  ✓ enkripsi acak dapat didekripsi oleh penerima
+  ✓ jwt vapid dapat diverifikasi dengan kunci publik
+  ✓ muatan terlalu besar dan kunci salah ditolak
+  ✓ kunci langganan tidak valid ditolak
+
+   PASS  Tests\Feature\AdminAlertsTest
+  ✓ pengajuan booking membuat notifikasi alarm yang terbaca lewat polli… 1.24s  
+  ✓ polling hanya untuk admin dan hanya milik sendiri                    0.03s  
+  ✓ langganan push tersimpan dan endpoint non https ditolak              0.03s  
+  ✓ kunci vapid dibuat otomatis stabil dan privatnya terenkripsi         0.02s  
+  ✓ pengiriman push ke layanan dengan header vapid dan badan terenkrips… 0.05s  
+  ✓ langganan kedaluwarsa 410 dihapus dan tanpa langganan dilewati       0.06s  
+  ✓ halaman peta rute dan detail pesanan berpeta tampil                  0.08s  
+  ✓ layout admin memuat tombol bunyi dan skrip alarm                     0.04s  
+
+   PASS  Tests\Feature\AdminCalendarTest
+  ✓ halaman kalender tampil dalam bahasa indonesia                       0.03s  
+  ✓ hanya admin boleh membaca data kalender                              0.02s  
+  ✓ tanggal kosong tidak punya angka                                     0.02s  
+  ✓ angka per tanggal menghitung semua agenda aktif                      0.03s  
+  ✓ pesanan hanya tampil pada tanggal ambil tanpa tanggal kembali        0.03s  
+  ✓ kendaraan yang belum dikembalikan tampil setiap hari sejak tanggal…  0.05s  
+  ✓ selesai dibatalkan ditolak tidak dihitung                            0.03s  
+  ✓ pesanan menunggu tetap dihitung walau tidak memblokir jadwal         0.03s  
+  ✓ filter kendaraan                                                     0.05s  
+  ✓ kisi mencakup hari bulan sebelum dan sesudahnya                      0.02s  
+  ✓ rincian tanggal berisi agenda dan riwayat                            0.03s  
+  ✓ rincian tanggal tetap muncul untuk pesanan yang disimpan lewat obje… 0.02s  
+  ✓ tanggal tanpa data mengembalikan rincian kosong                      0.03s  
+  ✓ validasi parameter dalam bahasa indonesia                            0.02s  
+  ✓ respons tidak di cache                                               0.01s  
+  ✓ angka mengikuti pengajuan dari aplikasi teknisi                      0.08s  
+  ✓ angka hilang saat peminjaman selesai                                 0.03s  
+
+   PASS  Tests\Feature\AdminWebTest
+  ✓ admin menambah kendaraan dengan nomor polisi dirapikan               0.02s  
+  ✓ nomor polisi ganda ditolak                                           0.02s  
+  ✓ semua halaman admin dapat dibuka                                     0.12s  
+  ✓ admin menyetujui pesanan lewat web                                   0.06s  
+  ✓ halaman laporan tampil                                               0.03s  
+  ✓ log audit tidak dapat diubah                                         0.01s  
+  ✓ pengguna nonaktif ditolak di web                                     0.01s  
+
+   PASS  Tests\Feature\AlertAndRouteUiTest
+  ✓ admin menyimpan rute dengan validasi                                 0.06s  
+  ✓ rute tidak dapat diubah untuk pesanan selesai                        0.02s  
+  ✓ api lokasi ponsel hanya pemilik dan saat berjalan serta idempoten    0.06s  
+
+   PASS  Tests\Feature\AuthTest
+  ✓ api login berhasil dan mengembalikan token                           0.03s  
+  ✓ api login gagal dengan pesan indonesia                               0.02s  
+  ✓ akun nonaktif tidak dapat masuk                                      0.02s  
+  ✓ endpoint terproteksi menolak tanpa token                             0.01s  
+  ✓ teknisi tidak dapat membuka dasbor admin web                         0.02s  
+  ✓ tamu diarahkan ke halaman masuk                                      0.01s  
+  ✓ admin dapat masuk web dan melihat dasbor                             0.04s  
+
+   PASS  Tests\Feature\BookingApiTest
+  ✓ teknisi dapat mengajukan peminjaman dengan tanggal saja              0.04s  
+  ✓ hari ini boleh dipilih tetapi masa lalu dan format jam ditolak       0.04s  
+  ✓ tanggal terlalu jauh ke depan ditolak sesuai pengaturan              0.04s  
+  ✓ kendaraan yang sudah diajukan atau dipesan menahan kendaraan sampai… 0.05s  
+  ✓ kendaraan sedang dipakai menyebut pemakai dan sejak kapan            0.03s  
+  ✓ pesanan ditolak dibatalkan atau selesai tidak menahan kendaraan      0.04s  
+  ✓ kendaraan perawatan tidak dapat dipesan                              0.02s  
+  ✓ teknisi tidak dapat melihat pesanan teknisi lain                     0.02s  
+  ✓ teknisi tidak dapat menyetujui pesanan                               0.02s  
+  ✓ admin menyetujui dan menolak                                         0.08s  
+  ✓ pembatalan oleh pemilik membebaskan kendaraan                        0.05s  
+  ✓ fitur tambah waktu dan ketersediaan berdasarkan jam sudah tidak ada  0.02s  
+  ✓ ringkasan kendaraan memberi warna status dan keterangan peminjam     0.03s  
+  ✓ riwayat aplikasi hanya menampilkan pesanan milik sendiri             0.05s  
+
+   PASS  Tests\Feature\BookingConcurrencyTest
+  ✓ dua belas proses memesan kendaraan yang sama hanya satu berhasil     5.28s  
+  ✓ tanggal ambil berbeda tetap hanya satu peminjaman aktif              5.03s  
+  ✓ kendaraan berbeda tidak saling memblokir                             8.07s  
+
+   PASS  Tests\Feature\BookingLifecycleTest
+  ✓ transisi status tidak sah ditolak with data set "setujui yang sudah… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "setujui yang seles… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "tolak yang disetuj… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "tolak yang ditolak… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "batalkan yang seda… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "batalkan yang sele… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "batalkan yang suda… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "ganti kendaraan ya… 0.02s  
+  ✓ transisi status tidak sah ditolak with data set "ubah jadwal yang s… 0.02s  
+  ✓ status tidak berubah setelah transisi gagal dan riwayat tidak berta… 0.02s  
+  ✓ teknisi tidak dapat membatalkan pesanan orang lain                   0.02s  
+  ✓ alur normal setujui lalu batalkan mencatat riwayat                   0.04s  
+  ✓ ganti kendaraan memperbarui snapshot riwayat audit dan notifikasi    0.03s  
+  ✓ ganti kendaraan ditolak bila bentrok perawatan atau sama             0.03s  
+  ✓ ganti kendaraan lewat halaman admin                                  0.05s  
+  ✓ angka dasbor dan laporan konsisten dengan basis data                 0.05s  
+
+   PASS  Tests\Feature\GeoApiTest
+  ✓ cari tempat osm                                                      0.02s  
+  ✓ alamat dari koordinat osm                                            0.02s  
+  ✓ alamat tidak ditemukan memberi pesan indonesia                       0.02s  
+  ✓ rute osrm menghasilkan km menit dan polyline                         0.02s  
+  ✓ layanan gagal memberi 503 bukan data palsu                           0.01s  
+  ✓ validasi koordinat dan login wajib                                   0.02s  
+  ✓ google tanpa kunci memberi pesan jelas dan dengan kunci memakai pla… 0.02s  
+  ✓ pesanan menyimpan koordinat rute dan jarak pulang pergi              0.03s  
+  ✓ pesanan dari aplikasi wajib koordinat                                0.02s  
+  ✓ titik awal selalu kantor dan dapat diatur admin                      0.53s  
+
+   PASS  Tests\Feature\ImporPenggunaTest
+  ✓ ganti semua menghapus akun lama dan membuat akun dari csv            0.05s  
+  ✓ mode uji tidak mengubah apa pun                                      0.03s  
+  ✓ csv salah membatalkan semuanya tanpa menghapus akun lama             0.02s  
+  ✓ ganti semua ditolak bila csv tanpa admin                             0.02s  
+  ✓ pemisah titik koma dan mode tambah melewati yang sudah ada           0.03s  
+
+   PASS  Tests\Feature\InspectionApiTest
+  ✓ pengambilan berhasil hanya dengan foto odometer                      0.05s  
+  ✓ foto odometer wajib                                                  0.02s  
+  ✓ input lama bahan bakar dan kondisi diabaikan                         0.03s  
+  ✓ pengambilan oleh bukan peminjam ditolak                              0.02s  
+  ✓ pengembalian selesai dengan foto dan qr lalu angka diisi admin dari… 0.07s  
+  ✓ pengembalian tanpa qr atau qr salah ditolak dan tidak menyimpan apa… 0.06s  
+  ✓ token polos tanpa awalan juga diterima dan token baru membatalkan c… 0.06s  
+  ✓ posisi ponsel dicatat dan di luar radius hanya diberi tanda bawaan   0.13s  
+  ✓ pengembalian ditolak di luar kantor bila pengaturan wajib lokasi ak… 0.07s  
+  ✓ pengembalian hanya oleh peminjam dan hanya sekali serta mengakhiri…  0.07s  
+  ✓ pengambilan sebelum tanggal ambil ditolak dan kendaraan yang belum…  0.06s  
+  ✓ foto privat hanya untuk pihak berwenang                              0.04s  
+  ✓ foto buram ditolak dan foto tajam diterima                           2.75s  
+  ✓ foto beresolusi terlalu kecil ditolak                                0.02s  
+
+   PASS  Tests\Feature\LoginIdKaryawanTest
+  ✓ api login dengan id karyawan tanpa email                             0.03s  
+  ✓ api login id karyawan salah sandi atau tidak terdaftar               0.02s  
+  ✓ api login email tetap berfungsi dan id tidak dipakai sebagai email   0.02s  
+  ✓ akun nonaktif dengan id karyawan ditolak                             0.01s  
+  ✓ admin masuk ke dasbor dengan id karyawan                             0.03s  
+  ✓ web menolak sandi salah dengan pesan indonesia                       0.22s  
+  ✓ admin membuat akun tanpa email asal id karyawan terisi               0.04s  
+
+   PASS  Tests\Feature\NoDemoDataTest
+  ✓ migrasi saja membuat basis data kosong                               0.02s  
+  ✓ seeder hanya memuat akun karyawan dari csv tanpa data lain           0.08s  
+  ✓ seeder dapat diulang tanpa menggandakan akun                         0.09s  
+  ✓ tidak ada seeder atau perintah demo                                  0.02s  
+  ✓ buat admin lewat perintah dengan sandi kuat                          0.02s  
+  ✓ buat admin menolak sandi lemah                                       0.02s  
+
+   PASS  Tests\Feature\NotificationDeliveryTest
+  ✓ tanpa kredensial kanal dilewati bukan dianggap terkirim              0.04s  
+  ✓ pengiriman tidak dijalankan sebelum diantrekan selesai status awal…  0.02s  
+  ✓ email terkirim lewat smtp berstatus sent bukan delivered             0.03s  
+  ✓ email dimatikan pengguna dilewati                                    0.03s  
+  ✓ push fcm berhasil dan token tidak valid dicabut                      0.48s  
+  ✓ push alarm berprioritas tinggi berbunyi dan bertag kunci dedupe      0.20s  
+  ✓ push tanpa perangkat terdaftar dilewati                              0.15s  
+  ✓ push gagal sementara dicoba ulang dengan batas lalu gagal            0.20s  
+  ✓ dedupe key mencegah pengiriman ganda                                 0.02s  
+  ✓ whatsapp tanpa opt in dilewati                                       0.02s  
+  ✓ whatsapp template terkirim status sent lalu delivered hanya dari we… 0.03s  
+  ✓ whatsapp webhook status gagal dan verifikasi langganan               0.03s  
+  ✓ whatsapp kesalahan penyedia non retry langsung gagal                 0.03s  
+  ✓ api perangkat profil dan opt in                                      0.03s  
+  ✓ admin melihat riwayat dan mengulang pengiriman                       0.06s  
+
+   PASS  Tests\Feature\PasswordResetTest
+  ✓ respons sama untuk email terdaftar dan tidak terdaftar               0.39s  
+  ✓ akun nonaktif tidak dikirimi email                                   0.11s  
+  ✓ email berisi tautan dengan token yang valid dan token di database d… 0.23s  
+  ✓ reset via api mengubah sandi mencabut token dan token sekali pakai   0.03s  
+  ✓ token salah atau kedaluwarsa ditolak                                 0.43s  
+  ✓ sandi lemah atau konfirmasi beda ditolak                             0.02s  
+  ✓ alur web halaman dan reset                                           0.24s  
+  ✓ permintaan reset dibatasi laju                                       0.70s  
+  ✓ ganti sandi di aplikasi mencabut sesi lain                           0.03s  
+
+   PASS  Tests\Feature\PortalWebTest
+  ✓ tamu diarahkan ke halaman masuk                                      0.02s  
+  ✓ teknisi login masuk ke aplikasi dan admin ke dasbor                  0.03s  
+  ✓ peran tidak boleh menyeberang area                                   0.02s  
+  ✓ alamat awal mengarah sesuai peran                                    0.02s  
+  ✓ izin kamera dan lokasi hanya di area aplikasi                        0.02s  
+  ✓ semua halaman utama terbuka dalam bahasa indonesia                   0.06s  
+  ✓ kartu kendaraan hijau dan merah dengan peminjam dan tanggal          0.04s  
+  ✓ formulir pinjam hanya tanggal ambil tanpa jam dan tanggal kembali    0.03s  
+  ✓ peminjaman milik orang lain tidak bisa dibuka                        0.02s  
+  ✓ halaman ambil kembali ganti tujuan hanya pada status yang sesuai     0.09s  
+  ✓ beranda menampilkan tombol kembalikan dan ganti tujuan saat dipakai  0.03s  
+  ✓ riwayat aplikasi dibatasi masa simpan tujuh hari                     0.03s  
+  ✓ alur lengkap pinjam setujui ambil ganti tujuan kembali lewat web     0.85s  
+  ✓ jembatan menolak orang lain dan tamu dan admin                       0.03s  
+  ✓ foto odometer hanya dilihat pemilik                                  0.04s  
+  ✓ polling notifikasi dan tandai dibaca                                 0.04s  
+  ✓ notifikasi orang lain tidak bocor                                    0.02s  
+  ✓ ubah profil dan validasi pesan indonesia                             0.02s  
+  ✓ ganti kata sandi butuh sandi lama dan aturan kekuatan                0.03s  
+  ✓ langganan web push teknisi                                           0.03s  
+  ✓ notifikasi web push teknisi membuka halaman peminjaman               0.01s  
+  ✓ manifest dan service worker tersedia                                 0.01s  
+  ✓ formulir login kedaluwarsa diarahkan dengan pesan indonesia bukan 4… 0.01s  
+  ✓ login basi saat sudah masuk diarahkan ke beranda peran masing masin… 0.01s  
+  ✓ login basi saat teknisi sudah masuk diarahkan ke aplikasi            0.02s  
+  ✓ batas login ketat per akun tetapi tidak memblokir karyawan lain di…  1.25s  
+  ✓ banyak karyawan satu ip dapat masuk dalam semenit                    0.10s  
+
+   PASS  Tests\Feature\ReportExportTest
+  ✓ ekspor xlsx asli berisi data yang sama dengan database               0.05s  
+  ✓ filter status diterapkan dan jumlah baris cocok dengan tampilan      0.06s  
+  ✓ teks berawalan rumus tidak menjadi rumus                             0.03s  
+  ✓ semua jenis laporan dapat diekspor dan teknisi tidak boleh           0.08s  
+
+   PASS  Tests\Feature\RevisiAsdriveTest
+  ✓ tujuan dicatat per pengguna dan diurutkan dari yang paling sering    0.07s  
+  ✓ pengajuan yang gagal tidak mencatat tujuan dan tujuan dapat dihapus… 0.06s  
+  ✓ ganti tujuan memakai titik awal gps dan alasan opsional              0.05s  
+  ✓ ganti tujuan tanpa alasan dan titik awal diambil dari lokasi terakh… 0.04s  
+  ✓ ganti tujuan ditolak tanpa posisi gps bukan pemilik atau bukan seda… 0.04s  
+  ✓ setelah tiba ganti tujuan membuka kembali pelacakan ke tujuan baru   0.07s  
+  ✓ peringatan berhenti lama dihapus dan migrasi menutup yang lama       0.01s  
+  ✓ pesanan yang tidak diambil dibatalkan otomatis setelah tanggal ambi… 0.08s  
+  ✓ detail dihapus setelah 7 hari tetapi ringkasan tetap                 0.06s  
+  ✓ batas retensi dapat diatur dan nol berarti tidak pernah dihapus      0.04s  
+  ✓ riwayat aplikasi dibatasi masa simpan tetapi admin dan laporan teta… 0.07s  
+  ✓ halaman qr pengembalian memuat qr dan dapat dibuat ulang             0.04s  
+  ✓ halaman lacak kendaraan tanpa kartu berhenti dan peringatan terbuka  0.03s  
+  ✓ dasbor tanpa kartu terlambat dan formulir peminjaman admin hanya ta… 0.05s  
+  ✓ detail peminjaman admin menampilkan bukti qr dan riwayat ganti tuju… 0.12s  
+  ✓ laporan memuat kolom verifikasi qr dan jumlah ganti tujuan serta ta… 0.03s  
+  ✓ perintah artisan baru dan alias lama tersedia                        0.02s  
+  ✓ jadwal terjadwal hanya memuat tugas yang masih dipakai               0.02s  
+  ✓ token qr pengembalian tetap sama setelah cache dibersihkan           0.02s  
+  ✓ token qr tidak dibaca dari cache basi                                0.02s  
+
+   PASS  Tests\Feature\RevisiPanelTest
+  ✓ menu samping tanpa peringatan area dan riwayat notifikasi dengan pe… 0.04s  
+  ✓ halaman dan rute fitur yang dihapus tidak ada                        0.03s  
+  ✓ tidak ada pendaftaran mandiri di api maupun admin                    0.03s  
+  ✓ formulir peminjaman admin memakai titik awal tetap dan placeholder…  0.03s  
+  ✓ lokasi kantor divalidasi di pengaturan                               0.04s  
+  ✓ berkas logo asnet tersedia                                           0.01s  
+  ✓ dasbor tertata dalam bagian dan memuat aset animasi                  0.02s  
+  ✓ laporan dengan rentang tanggal terbalik tidak memutar ulang dan eks… 0.03s  
+
+   PASS  Tests\Feature\SecurityTest
+  ✓ header keamanan ada di web dan api                                   0.01s  
+  ✓ csp mengizinkan ubin peta dan font ikon kalender                     0.01s  
+  ✓ logo baru tersedia dan dipakai di halaman masuk                      0.01s  
+  ✓ cors tidak mengizinkan origin sembarang                              0.02s  
+  ✓ login api dibatasi laju                                              0.03s  
+  ✓ login web dibatasi laju                                              0.03s  
+  ✓ webhook whatsapp menolak tanpa rahasia                               0.01s  
+  ✓ log integrasi menyembunyikan rahasia                                 0.01s  
+  ✓ mass assignment role tidak dapat diubah lewat profil                 0.01s  
+  ✓ perintah retensi menghapus data lama saja                            0.03s  
+
+   PASS  Tests\Feature\ThrottleBucketsTest
+  ✓ setiap rute throttle punya ember sendiri                             0.01s  
+
+   PASS  Tests\Feature\TripTrackingTest
+  ✓ mulai melacak membuat status aktif dan menutup peringatan belum men… 0.04s  
+  ✓ lokasi masuk menghitung kecepatan jarak dan status bergerak          0.03s  
+  ✓ tiba di tujuan menghentikan pelacakan otomatis dan memberi tahu adm… 0.05s  
+  ✓ melewati tujuan dengan cepat belum dianggap tiba                     0.04s  
+  ✓ berhenti lama sebelum tujuan tidak membuat peringatan atau alarm     0.06s  
+  ✓ kembali bergerak setelah berhenti tetap tanpa peringatan             0.05s  
+  ✓ lokasi dimatikan langsung membuat peringatan kritis dan menyala kem… 0.08s  
+  ✓ izin lokasi dicabut diperlakukan seperti lokasi mati                 0.05s  
+  ✓ sinyal hilang terdeteksi pemantau lalu pulih saat data masuk         0.08s  
+  ✓ alarm lokasi mati diulang dan peringatan yang diabaikan dieskalasi   0.09s  
+  ✓ aplikasi melapor tiba diverifikasi jaraknya                          0.04s  
+  ✓ kepemilikan dan status peminjaman ditegakkan di api                  0.03s  
+  ✓ pengembalian kendaraan mengakhiri pelacakan                          0.03s  
+  ✓ admin melihat papan track dan menangani peringatan                   0.09s  
+  ✓ admin memperingatkan peminjam dan mengakhiri pelacakan               0.06s  
+  ✓ halaman track riwayat dan jejak dapat dibuka                         0.09s  
+  ✓ karyawan tidak boleh membuka track admin                             0.02s  
+  ✓ menu samping hanya track kendaraan tanpa sisa pelacak gps            0.04s  
+  ✓ titik lokasi buruk ditolak dan duplikat diabaikan                    0.05s  
+  ✓ nomor telepon karyawan wajib agar admin bisa menelepon               0.03s  
+
+  Tests:    236 passed (1425 assertions)
+  Duration: 36.06s
+

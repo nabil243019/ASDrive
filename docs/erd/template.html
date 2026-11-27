@@ -1,0 +1,118 @@
+<title>ERD Database ASDrive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Tata letak: kepala + ringkasan, tab diagram (kanvas putih), kamus data lipat, daftar relasi. Pita warna = kelompok tabel. */
+:root{--bg:#F4F6F9;--surface:#fff;--fg:#1B2230;--mut:#5A6578;--line:#DDE2EA;--accent:#2F6FDE;--soft:#EDF1F7;--warn:#9A5B00;--warnbg:#FFF4DD;
+--sans:Inter,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141B;--surface:#181E28;--fg:#E6EAF1;--mut:#9AA5B8;--line:#2A3342;--accent:#6FA0FF;--soft:#1F2733;--warn:#F0B95A;--warnbg:#2E2410;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141B;--surface:#181E28;--fg:#E6EAF1;--mut:#9AA5B8;--line:#2A3342;--accent:#6FA0FF;--soft:#1F2733;--warn:#F0B95A;--warnbg:#2E2410;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:21px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:16px;margin:0;font-weight:700}
+p{margin:0}.lead{color:var(--mut);max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}.stats b{font-size:24px;font-weight:800}.stats span{font-size:12px;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tab{font:600 13px var(--sans);padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;border-left:4px solid var(--c)}
+.tab[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);border-left-color:var(--c)}
+.tab:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.canvas{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:78vh}
+.canvas svg{display:block;min-width:900px;width:100%;height:auto}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.note ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.note li{max-width:95ch}
+.warn{background:var(--warnbg);border-color:transparent}.warn h3{color:var(--warn)}
+input[type=search]{font:15px var(--sans);width:100%;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);margin:10px 0 18px}
+.grp{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;border-left:5px solid var(--c);padding-left:14px}
+.gd{color:var(--mut);font-size:13.5px;margin-bottom:4px}
+details.tbl{background:var(--surface);border:1px solid var(--line);border-radius:9px}
+summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--mut);font-size:12px;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+code{font-family:var(--mono);font-size:13px}
+summary code{font-weight:700}.ti{color:var(--mut);font-size:13.5px}
+.n{margin-left:auto;font-size:12px;color:var(--mut)}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.st-tidur{background:var(--warnbg);color:var(--warn)}
+.d{padding:0 14px 10px;color:var(--fg);max-width:90ch;font-size:14px}
+.sc{overflow-x:auto;padding:0 14px 14px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ty{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}.mk{white-space:nowrap}
+.k{font-size:10px;margin-right:4px}.pk{color:#C0392B}.fk{color:var(--accent)}.uq{color:#9B51E0}
+.ref{color:var(--accent);font-family:var(--mono);font-size:12px;margin-right:8px}
+tr.legacy td{color:var(--mut);background:var(--warnbg)}
+.relw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="w">
+<header>
+<h1>ERD Database ASDrive</h1>
+<p class="lead">Peta hubungan antar tabel database sistem peminjaman kendaraan PT Usaha Adi Sanggoro (ASNET). Disusun untuk serah terima ke tim berikutnya. Dihasilkan dari skema database yang sebenarnya, bukan gambar tangan.</p>
+<div class="stats"><div><b>{{NT}}</b><span>tabel</span></div><div><b>{{NFK}}</b><span>relasi (kunci asing)</span></div><div><b>6</b><span>kelompok tabel</span></div><div><b>MySQL</b><span>Laravel 11</span></div></div>
+</header>
+
+<section>
+<h2>Diagram</h2>
+<p class="lead">Mulai dari Peta utama untuk gambaran besar, lalu buka tiap kelompok untuk melihat semua kolom. Diagram bisa digeser bila lebih lebar dari layar.</p>
+<div class="tabs" role="tablist">{{TABS}}</div>
+{{PANELS}}
+<p class="hint">Garis menghubungkan kolom FK ke kunci utama tabel induknya. Ujung kaki ayam = sisi "banyak"; dua garis = tepat satu; lingkaran = boleh kosong. Arahkan kursor ke garis untuk melihat aturan hapus.</p>
+</section>
+
+<section class="note">
+<h3>Cara cepat memahami sistem</h3>
+<ul>
+<li><b>users</b> adalah akun (administrator dan karyawan). <b>vehicles</b> adalah kendaraan. <b>bookings</b> mempertemukan keduanya: satu baris = satu peminjaman.</li>
+<li>Semua tabel peminjaman lain menempel pada <b>bookings</b>: riwayat status, perpanjangan, rute, pengambilan, pengembalian, foto, lokasi perjalanan, dan notifikasi.</li>
+<li>Status "sedang dipakai" pada kendaraan tidak disimpan di <code>vehicles</code>. Nilainya dihitung dari peminjaman yang berjalan.</li>
+<li>Pelacakan perjalanan memakai <b>lokasi ponsel peminjam</b> (bukan alat GPS). <b>trip_tracks</b> menyimpan status per peminjaman (1:1 dengan bookings), <b>trip_locations</b> menyimpan titik lokasinya, dan <b>trip_alerts</b> menyimpan peringatan untuk admin.</li>
+</ul>
+</section>
+
+<section class="note warn">
+<h3>Hal yang perlu diketahui tim berikutnya</h3>
+<ul>
+<li><b>Kolom lama di users</b> (<code>employee_id</code>, <code>approval_status</code>, <code>registered_via</code>, <code>approved_by</code>, <code>approved_at</code>, <code>rejection_reason</code>, <code>whatsapp_number</code>, <code>whatsapp_opt_in_at</code>) sisa dari fitur yang sudah dihapus. Ditandai kuning di kamus data. Jangan dihapus tanpa migrasi dan pengujian.</li>
+<li><b>Tabel alat GPS lama sudah dihapus</b> lewat migrasi <code>2026_11_12_000001</code> (<code>gps_devices</code>, <code>gps_latest_positions</code>, <code>gps_position_histories</code>, <code>geofences</code>, <code>gps_alerts</code>, <code>gps_alert_events</code>, kolom <code>vehicles.gps_device_id</code>). Jangan dibuat ulang.</li>
+<li><b>Relasi tanpa kunci asing</b>: <code>personal_access_tokens</code> dan <code>audit_logs</code> menunjuk objek secara polimorfik (kolom <code>*_type</code> dan <code>*_id</code>); <code>password_reset_tokens</code> memakai email; <code>users.approved_by</code> hanya angka tanpa kunci asing.</li>
+<li><b>Data kendaraan disalin ke peminjaman</b> (<code>vehicle_name_snapshot</code>, <code>plate_snapshot</code>) agar riwayat tetap benar bila kendaraan diubah.</li>
+<li>Ubah struktur database hanya lewat migrasi Laravel (<code>php artisan make:migration</code>), lalu perbarui diagram (lihat docs/erd/README_ERD.md).</li>
+</ul>
+</section>
+
+<section>
+<h2>Kamus data</h2>
+<p class="lead">Klik nama tabel untuk melihat kolomnya. Cari berdasarkan nama tabel, judul, atau keterangan.</p>
+<input type="search" id="q" placeholder="Cari tabel, mis. peminjaman, pelacakan, notifikasi" aria-label="Cari tabel">
+{{DICT}}
+<p id="none" class="hint" hidden>Tidak ada tabel yang cocok.</p>
+</section>
+
+<section>
+<h2>Daftar relasi</h2>
+<p class="lead">Setiap baris: kolom di tabel anak menunjuk ke kunci utama tabel induk. "Bila induk dihapus" menjelaskan nasib baris anak.</p>
+<div class="relw"><table><thead><tr><th>Dari (anak)</th><th>Ke (induk)</th><th>Hubungan</th><th>Bila induk dihapus</th></tr></thead><tbody>{{REL}}</tbody></table></div>
+<p class="hint">1 : N = satu induk punya banyak anak. 1 : 0..N = kolom boleh kosong. 1 : 1 dan 1 : 0..1 = kolom unik (satu induk paling banyak satu anak). "Ikut terhapus" = baris anak ikut dihapus; "dikosongkan" = kolom diisi kosong; "ditolak" = induk tidak bisa dihapus selama masih punya anak.</p>
+</section>
+</div>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab')),ps=[].slice.call(document.querySelectorAll('.panel'));
+function show(k){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.k===k)});ps.forEach(function(p){p.hidden=p.dataset.k!==k})}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.k)})});show('peta_utama');
+var q=document.getElementById('q');
+q.addEventListener('input',function(){var v=q.value.toLowerCase().trim(),n=0;
+document.querySelectorAll('details.tbl').forEach(function(d){var m=!v||d.dataset.s.toLowerCase().indexOf(v)>-1;d.hidden=!m;if(m)n++;if(v&&m)d.open=true});
+document.querySelectorAll('.grp').forEach(function(g){g.hidden=![].some.call(g.querySelectorAll('details.tbl'),function(d){return!d.hidden})});
+document.getElementById('none').hidden=n>0});
+})();
+</script>

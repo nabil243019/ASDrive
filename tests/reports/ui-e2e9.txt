@@ -1,0 +1,29 @@
+PASS sidebar: Lacak Kendaraan ada 
+PASS sidebar: tanpa Perangkat GPS / Koneksi GPS / Peta GPS 
+PASS papan kosong menampilkan pesan jujur 
+PASS API mulai melacak 200
+PASS API terima lokasi {"accepted":3,"duplicates":0,"rejected":0,"tracking":{"state":"active","live":true,"should_stop":fal
+PASS daftar menampilkan kendaraan live + kecepatan 
+PASS marker kendaraan tampil di peta 
+PASS kartu ringkasan: 1 live 
+PASS klik perjalanan membuka detail 
+PASS tautan telepon peminjam tel: 
+PASS jejak perjalanan digambar 
+PASS API lokasi dimatikan 
+PASS peringatan kritis muncul di admin <= 14 dtk 
+PASS tombol telepon di peringatan 
+PASS lencana sidebar = 1 
+PASS "Saya tangani" mengubah status 
+PASS catatan wajib saat menyelesaikan 
+PASS peringatan selesai & hilang 
+PASS lencana sidebar hilang 
+PASS peringatan ke aplikasi terkirim 
+PASS aplikasi peminjam menerima alarm admin_ping [{'id': 2, 'type': 'admin_ping', 'severity': 'info', 'seq': 1, 'title': 'Pesan dari admin ASDrive', 'message': 'Mohon te
+PASS jawaban peminjam menutup peringatan di admin 
+PASS API: tiba di tujuan -> should_stop {"accepted":2,"duplicates":0,"rejected":0,"tracking":{"state":"arrived","live":false,"should_stop":true,"ended_reason":"arrived","distance_to_dest_m":46,"config
+PASS admin melihat "Sudah tiba di tujuan" 
+PASS riwayat memuat perjalanan selesai 
+PASS fokus lewat ?booking= membuka detail 
+PASS layar HP tanpa gulir horizontal 
+PASS tidak ada galat JS []
+28 / 28 lulus

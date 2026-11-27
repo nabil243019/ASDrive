@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1260" width="1900" height="1260" role="img" aria-label="Peta utama ERD ASDrive">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="52" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#1B2230">ASDrive · Peta utama relasi database</text>
+<text x="40" y="78" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#566074">Tabel inti ada di tengah; tabel lain mengelilingi tabel induknya. Untuk detail kolom, lihat diagram per kelompok.</text>
+<line x1="905.0" y1="520.0" x2="485.0" y2="520.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1135.0" y1="520.0" x2="1555.0" y2="520.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="732.0" y1="277.0" x2="971.4" y2="479.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1020.0" y1="217.0" x2="1020.0" y2="479.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1308.0" y1="277.0" x2="1068.6" y2="479.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1340.0" y1="117.0" x2="1340.0" y2="223.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="730.9" y1="773.0" x2="973.1" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1020.0" y1="833.0" x2="1020.0" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1309.1" y1="773.0" x2="1066.9" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1235.0" y1="800.0" x2="805.0" y2="800.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1235.0" y1="819.7" x2="1125.0" y2="840.3" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="716.0" y1="1033.0" x2="995.7" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="608.2" y1="357.0" x2="916.4" y2="479.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="518.7" y1="357.0" x2="419.2" y2="483.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="390.0" y1="217.0" x2="390.0" y2="483.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="155.1" y1="267.0" x2="355.6" y2="483.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="180.1" y1="407.0" x2="321.3" y2="483.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="235.0" y1="520.0" x2="295.0" y2="520.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="390.0" y1="823.0" x2="390.0" y2="557.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1593.5" y1="853.0" x2="1090.6" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1640.8" y1="853.0" x2="1649.0" y2="557.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1306.3" y1="1083.0" x2="1040.8" y2="561.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1335.1" y1="1083.0" x2="1629.3" y2="557.0" stroke="#6B7586" stroke-width="1.5"/>
+<line x1="1595.0" y1="1117.2" x2="1425.0" y2="1112.8" stroke="#6B7586" stroke-width="1.5"/>
+<path d="M130 633 V587 H360 V557" fill="none" stroke="#9AA2AE" stroke-width="1.3" stroke-dasharray="5 4"/>
+<g><rect x="905" y="479" width="230" height="82" rx="12" fill="#E55600" stroke="#E55600" stroke-width="0"/>
+<text x="1020" y="518" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#fff">bookings</text>
+<text x="1020" y="538" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffffdd">Peminjaman</text></g>
+<g><rect x="295" y="483" width="190" height="74" rx="12" fill="#2F6FDE" stroke="#2F6FDE" stroke-width="0"/>
+<text x="390" y="518" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#fff">users</text>
+<text x="390" y="538" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffffdd">Pengguna</text></g>
+<g><rect x="1555" y="483" width="190" height="74" rx="12" fill="#7A4FD6" stroke="#7A4FD6" stroke-width="0"/>
+<text x="1650" y="518" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#fff">vehicles</text>
+<text x="1650" y="538" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#ffffffdd">Kendaraan</text></g>
+<g><rect x="595" y="223" width="210" height="54" rx="9" fill="#fff" stroke="#E55600" stroke-width="2"/>
+<text x="700" y="249" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">booking_status_histories</text>
+<text x="700" y="265" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Riwayat Status Peminjaman</text></g>
+<g><rect x="915" y="163" width="210" height="54" rx="9" fill="#fff" stroke="#E55600" stroke-width="2"/>
+<text x="1020" y="189" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">booking_destination_changes</text>
+<text x="1020" y="205" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Riwayat Ganti Tujuan</text></g>
+<g><rect x="1235" y="223" width="210" height="54" rx="9" fill="#fff" stroke="#E55600" stroke-width="2"/>
+<text x="1340" y="249" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">planned_routes</text>
+<text x="1340" y="265" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Rute Direncanakan</text></g>
+<g><rect x="1235" y="63" width="210" height="54" rx="9" fill="#fff" stroke="#E55600" stroke-width="2"/>
+<text x="1340" y="89" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">planned_route_points</text>
+<text x="1340" y="105" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Titik Rute</text></g>
+<g><rect x="595" y="773" width="210" height="54" rx="9" fill="#fff" stroke="#16A370" stroke-width="2"/>
+<text x="700" y="799" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">vehicle_checkouts</text>
+<text x="700" y="815" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Pengambilan Kendaraan</text></g>
+<g><rect x="915" y="833" width="210" height="54" rx="9" fill="#fff" stroke="#16A370" stroke-width="2"/>
+<text x="1020" y="859" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">vehicle_checkins</text>
+<text x="1020" y="875" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Pengembalian Kendaraan</text></g>
+<g><rect x="1235" y="773" width="210" height="54" rx="9" fill="#fff" stroke="#16A370" stroke-width="2"/>
+<text x="1340" y="799" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">vehicle_photos</text>
+<text x="1340" y="815" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Foto Kendaraan</text></g>
+<g><rect x="595" y="1033" width="210" height="54" rx="9" fill="#fff" stroke="#7A4FD6" stroke-width="2"/>
+<text x="700" y="1059" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">trip_locations</text>
+<text x="700" y="1075" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Titik Lokasi Ponsel</text></g>
+<g><rect x="1535" y="853" width="210" height="54" rx="9" fill="#fff" stroke="#7A4FD6" stroke-width="2"/>
+<text x="1640" y="879" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">trip_tracks</text>
+<text x="1640" y="895" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Status Pelacakan Perjalanan</text></g>
+<g><rect x="1215" y="1083" width="210" height="54" rx="9" fill="#fff" stroke="#7A4FD6" stroke-width="2"/>
+<text x="1320" y="1109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">trip_alerts</text>
+<text x="1320" y="1125" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Peringatan Perjalanan</text></g>
+<g><rect x="1595" y="1093" width="210" height="54" rx="9" fill="#fff" stroke="#7A4FD6" stroke-width="2"/>
+<text x="1700" y="1119" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">trip_alert_events</text>
+<text x="1700" y="1135" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Riwayat Penanganan Peringatan</text></g>
+<g><rect x="435" y="303" width="210" height="54" rx="9" fill="#fff" stroke="#C2830A" stroke-width="2"/>
+<text x="540" y="329" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">notification_deliveries</text>
+<text x="540" y="345" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Catatan Pengiriman Notifikasi</text></g>
+<g><rect x="285" y="163" width="210" height="54" rx="9" fill="#fff" stroke="#C2830A" stroke-width="2"/>
+<text x="390" y="189" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">app_notifications</text>
+<text x="390" y="205" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Notifikasi Dalam Aplikasi</text></g>
+<g><rect x="25" y="353" width="210" height="54" rx="9" fill="#fff" stroke="#2F6FDE" stroke-width="2"/>
+<text x="130" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">device_tokens</text>
+<text x="130" y="395" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Token Perangkat (FCM)</text></g>
+<g><rect x="25" y="213" width="210" height="54" rx="9" fill="#fff" stroke="#2F6FDE" stroke-width="2"/>
+<text x="130" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">frequent_destinations</text>
+<text x="130" y="255" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Tujuan yang Sering Dipakai</text></g>
+<g><rect x="25" y="493" width="210" height="54" rx="9" fill="#fff" stroke="#2F6FDE" stroke-width="2"/>
+<text x="130" y="519" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">push_subscriptions</text>
+<text x="130" y="535" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Langganan Web Push</text></g>
+<g><rect x="25" y="633" width="210" height="54" rx="9" fill="#fff" stroke="#2F6FDE" stroke-width="2"/>
+<text x="130" y="659" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">personal_access_tokens</text>
+<text x="130" y="675" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Token Akses API</text></g>
+<g><rect x="285" y="823" width="210" height="54" rx="9" fill="#fff" stroke="#5B6573" stroke-width="2"/>
+<text x="390" y="849" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#1B2230">audit_logs</text>
+<text x="390" y="865" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#566074">Jejak Audit</text></g>
+<g transform="translate(905.0,520.0) rotate(180.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(485.0,520.0) rotate(360.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1135.0,520.0) rotate(0.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1555.0,520.0) rotate(180.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(732.0,277.0) rotate(40.2)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(971.4,479.0) rotate(220.2)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1020.0,217.0) rotate(90.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1020.0,479.0) rotate(270.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1308.0,277.0) rotate(139.8)"><path d="M9 -6 V6 M14 -6 V6" stroke="#6B7586" stroke-width="1.6" fill="none"/></g>
+<g transform="translate(1068.6,479.0) rotate(319.8)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1340.0,117.0) rotate(90.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1340.0,223.0) rotate(270.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(730.9,773.0) rotate(-41.2)"><path d="M9 -6 V6 M14 -6 V6" stroke="#6B7586" stroke-width="1.6" fill="none"/></g>
+<g transform="translate(973.1,561.0) rotate(138.8)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1020.0,833.0) rotate(-90.0)"><path d="M9 -6 V6 M14 -6 V6" stroke="#6B7586" stroke-width="1.6" fill="none"/></g>
+<g transform="translate(1020.0,561.0) rotate(90.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1309.1,773.0) rotate(-138.8)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1066.9,561.0) rotate(41.2)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1235.0,800.0) rotate(180.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(805.0,800.0) rotate(360.0)"><path d="M8 -6 V6" stroke="#6B7586" stroke-width="1.6"/><circle cx="16" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1235.0,819.7) rotate(169.4)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1125.0,840.3) rotate(349.4)"><path d="M8 -6 V6" stroke="#6B7586" stroke-width="1.6"/><circle cx="16" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(716.0,1033.0) rotate(-59.3)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(995.7,561.0) rotate(120.7)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(608.2,357.0) rotate(21.6)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(916.4,479.0) rotate(201.6)"><path d="M8 -6 V6" stroke="#6B7586" stroke-width="1.6"/><circle cx="16" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(518.7,357.0) rotate(128.3)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(419.2,483.0) rotate(308.3)"><path d="M8 -6 V6" stroke="#6B7586" stroke-width="1.6"/><circle cx="16" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(390.0,217.0) rotate(90.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(390.0,483.0) rotate(270.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(155.1,267.0) rotate(47.1)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(355.6,483.0) rotate(227.1)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(180.1,407.0) rotate(28.3)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(321.3,483.0) rotate(208.3)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(235.0,520.0) rotate(0.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(295.0,520.0) rotate(180.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(390.0,823.0) rotate(-90.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(390.0,557.0) rotate(90.0)"><path d="M8 -6 V6" stroke="#6B7586" stroke-width="1.6"/><circle cx="16" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1593.5,853.0) rotate(-149.9)"><path d="M9 -6 V6 M14 -6 V6" stroke="#6B7586" stroke-width="1.6" fill="none"/></g>
+<g transform="translate(1090.6,561.0) rotate(30.1)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1640.8,853.0) rotate(-88.4)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1649.0,557.0) rotate(91.6)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1306.3,1083.0) rotate(-117.0)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1040.8,561.0) rotate(63.0)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1335.1,1083.0) rotate(-60.8)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1629.3,557.0) rotate(119.2)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1595.0,1117.2) rotate(-178.5)"><path d="M0 -7 L13 0 L0 7 M0 0 L13 0" stroke="#6B7586" stroke-width="1.6" fill="none"/><circle cx="19" cy="0" r="4.2" fill="#fff" stroke="#6B7586" stroke-width="1.6"/></g>
+<g transform="translate(1425.0,1112.8) rotate(1.5)"><path d="M8 -6 V6 M13 -6 V6" stroke="#6B7586" stroke-width="1.6"/></g>
+<g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5"><text x="1550" y="142" font-weight="700" fill="#1B2230" text-anchor="end" opacity="0">.</text>
+<text x="40" y="1164" font-weight="700" fill="#1B2230">Warna = kelompok tabel</text>
+<rect x="40" y="1176" width="14" height="14" rx="3" fill="#2F6FDE"/><text x="60" y="1188" fill="#3A4150">Pengguna &amp; Akses</text>
+<rect x="175.2" y="1176" width="14" height="14" rx="3" fill="#E55600"/><text x="195.2" y="1188" fill="#3A4150">Peminjaman Kendaraan</text>
+<rect x="335.2" y="1176" width="14" height="14" rx="3" fill="#16A370"/><text x="355.2" y="1188" fill="#3A4150">Pengambilan &amp; Pengembalian</text>
+<rect x="532.4" y="1176" width="14" height="14" rx="3" fill="#7A4FD6"/><text x="552.4" y="1188" fill="#3A4150">Kendaraan &amp; Pelacakan</text>
+<rect x="698.6" y="1176" width="14" height="14" rx="3" fill="#C2830A"/><text x="718.6" y="1188" fill="#3A4150">Notifikasi</text>
+<rect x="796.6" y="1176" width="14" height="14" rx="3" fill="#5B6573"/><text x="816.6" y="1188" fill="#3A4150">Sistem &amp; Pendukung</text>
+<text x="40" y="1214" fill="#566074">Relasi ke users sebagai pelaku, pemverifikasi, atau pemutus (performed_by, verified_by, decided_by, dan sebagainya) ada di diagram per kelompok.</text></g>
+</svg>

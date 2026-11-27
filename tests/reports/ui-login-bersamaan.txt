@@ -1,0 +1,17 @@
+PASS login admin -> /admin
+PASS halaman masuk tetap terbuka saat admin login + banner
+PASS login teknisi (browser SAMA) -> /app
+PASS /admin masih terbuka (admin tidak terdepak)
+PASS /app terbuka (teknisi)
+PASS /admin/kendaraan terbuka
+PASS /app/kendaraan terbuka
+PASS token CSRF admin & teknisi sama (tidak diputar saat login lain)
+PASS logout teknisi -> /masuk
+PASS setelah logout teknisi: /app diarahkan ke login
+PASS setelah logout teknisi: /admin MASIH login
+PASS formulir admin lama masih sah (bukan 419)
+PASS logout admin -> /masuk
+PASS setelah logout admin: /admin diarahkan ke login
+PASS setelah logout admin: /app MASIH login
+PASS teknisi tetap tidak boleh buka /admin
+16 / 16

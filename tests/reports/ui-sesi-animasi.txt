@@ -1,0 +1,15 @@
+PASS masuk: bilah kemajuan ada 
+PASS masuk: kartu login beranimasi 
+PASS masuk: sandi salah -> pesan galat Indonesia 
+PASS admin masuk ke /admin 
+PASS teknisi (konteks sama) masuk ke /app 
+PASS admin TIDAK terdepak setelah teknisi login 
+PASS teknisi tetap di /app 
+PASS admin: isi halaman beranimasi 
+PASS portal: isi halaman beranimasi 
+PASS portal: bilah kemajuan ada 
+PASS admin: berpindah halaman lewat menu samping (transisi tidak menghalangi) 
+PASS teknisi keluar -> /masuk 
+PASS admin MASIH masuk setelah teknisi keluar 
+PASS tanpa galat JS 
+14 / 14 lulus

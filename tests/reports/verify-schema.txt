@@ -1,0 +1,1 @@
+OK: dump identik dengan hasil migrasi
