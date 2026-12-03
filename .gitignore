@@ -2,8 +2,9 @@
 .env*
 !.env.example
 
-# Dependencies
-**/vendor/
+# Dependencies (hanya folder vendor Composer di akar; public/vendor TIDAK diabaikan)
+/vendor/
+/admin-panel/vendor/
 **/node_modules/
 
 # Logs
