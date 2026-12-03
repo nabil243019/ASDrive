@@ -179,7 +179,7 @@
   function loadJsQr() {
     if (window.jsQR) return Promise.resolve(window.jsQR);
     if (jsqrLoading) return jsqrLoading;
-    jsqrLoading = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/vendor/jsqr.js'; s.onload = function () { res(window.jsQR); }; s.onerror = function () { rej(new Error('Pemindai QR gagal dimuat.')); }; document.head.appendChild(s); });
+    jsqrLoading = new Promise(function (res, rej) { var s = document.createElement('script');s.src = '/js/lib/jsqr.js'; s.onload = function () { res(window.jsQR); }; s.onerror = function () { rej(new Error('Pemindai QR gagal dimuat.')); }; document.head.appendChild(s); });
     return jsqrLoading;
   }
   function decodeCanvas(cv, detector) {
