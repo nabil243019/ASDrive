@@ -61,7 +61,7 @@
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('scripts'); ?>
-<script src="<?php echo e(asset('vendor/qrcode.js')); ?>"></script>
+<script src="<?php echo e(asset('js/lib/qrcode.js')); ?>"></script>
 <script>
     (function () {
         var box = document.getElementById('qrBox');

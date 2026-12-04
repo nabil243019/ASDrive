@@ -60,8 +60,9 @@
     </div>
 </div>
 @endsection
+
 @push('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="{{ asset('js/lib/qrcode.js') }}"></script>
 <script>
     (function () {
         var box = document.getElementById('qrBox');
