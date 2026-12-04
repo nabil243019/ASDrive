@@ -1,22 +1,45 @@
+# ----------------------------------------------------------------------
+# Environment & Secret Files
+# ----------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+
+# ----------------------------------------------------------------------
+# Dependencies
+# ----------------------------------------------------------------------
+# Abaikan folder vendor Composer
 /vendor
-/node_modules
+
+# PENTING: Izinkan folder vendor di admin-panel agar qrcode.js ter-commit
+!/vendor/
+!/vendor/**
+!/vendor/qrcode.js
+
+# Abaikan node_modules JavaScript
+**/node_modules/
+
+# ----------------------------------------------------------------------
+# Application Storage & Cache
+# ----------------------------------------------------------------------
 /public/storage
 /public/hot
 /storage/*.key
 /storage/pail
-.env
-.env.backup
-.env.production
+/database/data-awal/*.csv
+
 .phpunit.result.cache
 .phpunit.cache
+npm-debug.log
+yarn-error.log
+
+# ----------------------------------------------------------------------
+# IDE & System Files
+# ----------------------------------------------------------------------
+.idea/
+.vscode/
+*.log
 Homestead.json
 Homestead.yaml
 auth.json
-npm-debug.log
-yarn-error.log
-/.idea
-/.vscode/*.local
-*.log
-
-# Data awal karyawan berisi kata sandi awal: jangan di-commit
-/database/data-awal/*.csv
