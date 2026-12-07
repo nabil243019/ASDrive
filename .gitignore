@@ -17,3 +17,8 @@
 # Generated files
 **/public/build/
 **/public/hot/
+
+# Data runtime Laravel (sesi login, cache, view hasil kompilasi): jangan di-commit
+admin-panel/storage/framework/sessions/*
+admin-panel/storage/framework/cache/data/*
+admin-panel/storage/framework/views/*

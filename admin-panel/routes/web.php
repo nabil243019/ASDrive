@@ -57,6 +57,13 @@ Route::post('/atur-ulang-sandi', [PasswordResetController::class, 'update'])->mi
 
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
+// Proksi peta untuk halaman admin (pencarian tujuan di formulir peminjaman admin)
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('geo/search', [ApiGeoController::class, 'search'])->middleware('throttle:60,1,admin-web-geo-search');
+    Route::get('geo/reverse', [ApiGeoController::class, 'reverse'])->middleware('throttle:60,1,admin-web-geo-reverse');
+    Route::post('geo/route', [ApiGeoController::class, 'route'])->middleware('throttle:60,1,admin-web-geo-route');
+});
+
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
 

@@ -59,7 +59,7 @@ class BookingController extends Controller
             'bookings' => $bookings,
             'statuses' => BookingStatus::options(),
             'vehicles' => Vehicle::orderBy('brand')->orderBy('model')->get(),
-            'users' => User::technicians()->orderBy('name')->get(['id', 'name']),
+            'users' => User::active()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -67,13 +67,14 @@ class BookingController extends Controller
     {
         return view('admin.bookings.create', [
             'office' => \App\Support\Settings::office(),
-            'technicians' => User::technicians()->active()->orderBy('name')->get(),
+            'technicians' => User::active()->orderBy('name')->get(),
             'overview' => collect($this->bookings->vehicleOverview()),
             'maxAdvanceDays' => \App\Support\Settings::int('booking.max_advance_days'),
+            'frequent' => collect(),
         ]);
     }
 
-    /** Admin membuat pesanan atas nama teknisi (mis. permintaan lewat telepon). */
+    /** Admin membuat pesanan atas nama pengguna (teknisi maupun admin). */
     public function store(StoreBookingRequest $request): RedirectResponse
     {
         $extra = $request->validate([
@@ -81,9 +82,9 @@ class BookingController extends Controller
             'auto_approve' => ['nullable', 'boolean'],
         ]);
 
-        $requester = User::technicians()->active()->find($extra['user_id']);
+        $requester = User::active()->find($extra['user_id']);
         if (! $requester) {
-            return back()->withInput()->withErrors(['user_id' => 'Peminjam harus berupa teknisi aktif.']);
+            return back()->withInput()->withErrors(['user_id' => 'Peminjam harus berupa pengguna aktif.']);
         }
 
         try {
@@ -183,11 +184,6 @@ class BookingController extends Controller
         ]);
     }
 
-    /**
-     * Data Kalender Jadwal: jumlah agenda aktif per tanggal untuk kisi bulan, dan (bila `date` diisi)
-     * rincian tanggal itu. Dibaca langsung dari database setiap kali, sehingga selalu mengikuti perubahan
-     * dari aplikasi teknisi maupun panel admin (halaman memanggilnya berkala).
-     */
     public function calendarData(CalendarDataRequest $request): JsonResponse
     {
         $month = CarbonImmutable::createFromFormat('!Y-m', $request->input('month'));

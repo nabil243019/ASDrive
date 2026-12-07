@@ -81,7 +81,7 @@
             <form method="POST" action="{{ route('login.attempt') }}" novalidate>
                 @csrf
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email atau ID Karyawan</label>
+                    <label for="email" class="form-label">Masukkan ID Karyawan</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-envelope"></i></span>
                         <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email atau ID Karyawan" required autofocus autocomplete="username" autocapitalize="off" spellcheck="false">
