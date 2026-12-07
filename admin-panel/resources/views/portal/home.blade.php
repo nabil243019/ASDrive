@@ -3,21 +3,23 @@
 @section('title', 'Beranda')
 
 @section('content')
+
 @php($first = explode(' ', trim(auth()->user()->name))[0])
 
 <div class="pt-hero mb-3">
     <h2>Halo, {{ $first }}!</h2>
+
     <p>{{ $available }} dari {{ $totalVehicles }} kendaraan tersedia untuk dipinjam.</p>
 
     <div class="d-flex flex-wrap gap-2 mt-3">
-        <a href="{{ route('app.bookings.create') }}" class="btn btn-light btn-pt">
-            <i class="bi bi-plus-circle me-1"></i>
-            Pinjam Kendaraan
+        <a href="{{ route('app.bookings.create') }}" class="btn btn-light btn-pt d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2">
+            <i class="bi bi-plus-circle"></i>
+            <span>Pinjam Kendaraan</span>
         </a>
 
-        <a href="{{ route('app.vehicles') }}" class="btn btn-outline-light btn-pt">
-            <i class="bi bi-car-front me-1"></i>
-            Lihat Kendaraan
+        <a href="{{ route('app.vehicles') }}" class="btn btn-outline-light btn-pt d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2">
+            <i class="bi bi-car-front"></i>
+            <span>Lihat Kendaraan</span>
         </a>
     </div>
 </div>
@@ -42,21 +44,23 @@
             </div>
 
             <div class="pt-actions row2">
-                <a href="{{ route('app.bookings.destination', $inUse) }}" class="btn btn-outline-primary btn-pt">
-                    <i class="bi bi-signpost-split me-1"></i>
-                    Ganti Tujuan
+                <a href="{{ route('app.bookings.destination', $inUse) }}" class="btn btn-outline-primary btn-pt d-inline-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-signpost-split"></i>
+                    <span>Ganti Tujuan</span>
                 </a>
 
-                <a href="{{ route('app.bookings.checkin', $inUse) }}" class="btn btn-primary btn-pt">
-                    <i class="bi bi-box-arrow-in-left me-1"></i>
-                    Kembalikan Kendaraan
+                <a href="{{ route('app.bookings.checkin', $inUse) }}" class="btn btn-primary btn-pt d-inline-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-box-arrow-in-left"></i>
+                    <span>Kembalikan Kendaraan</span>
                 </a>
             </div>
         </div>
     </div>
 @endif
 
-<div class="pt-section mb-2">Peminjaman Aktif</div>
+<div class="pt-section mb-2">
+    Peminjaman Aktif
+</div>
 
 @forelse($active->reject(fn ($b) => $inUse && $b->id === $inUse->id) as $booking)
     <div class="mb-2">
@@ -64,17 +68,26 @@
     </div>
 @empty
     @unless($inUse)
-        <div class="ad-card">
+        <div class="ad-card mb-3">
             <div class="body text-center text-muted py-4">
                 <i class="bi bi-calendar2-x fs-2 d-block mb-1"></i>
                 Belum ada peminjaman aktif.
+
+                <div class="mt-2">
+                    <a href="{{ route('app.bookings.create') }}" class="btn btn-primary btn-sm d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Pinjam kendaraan sekarang</span>
+                    </a>
+                </div>
             </div>
         </div>
     @endunless
 @endforelse
 
 @if($frequent->isNotEmpty())
-    <div class="pt-section">Tujuan yang sering Anda datangi</div>
+    <div class="pt-section">
+        Tujuan yang sering Anda datangi
+    </div>
 
     <div class="d-flex flex-wrap gap-2">
         @foreach($frequent as $f)

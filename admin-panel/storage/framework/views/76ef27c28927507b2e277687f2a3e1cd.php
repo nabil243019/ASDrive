@@ -2,61 +2,99 @@
 <?php $__env->startPush('styles'); ?><link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"><?php $__env->stopPush(); ?>
 <?php $__env->startSection('content'); ?>
 <h2 class="pt-page-title d-lg-none">Pinjam Kendaraan</h2>
-<p class="pt-page-sub">Pilih kendaraan dan tanggal ambil. Tidak perlu jam atau tanggal kembali: kendaraan dianggap dipakai sampai Anda mengembalikannya dan memindai QR di pos satpam.</p>
+<p class="pt-page-sub">Pilih kendaraan dan tanggal pengambilan, kendaraan akan dianggap dipakai hingga anda mengembalikannya kembali ke kantor.</p>
 
 <div id="bkError" class="alert alert-danger" hidden role="alert"></div>
 
 <form id="bkForm" novalidate>
 <div class="row g-3">
+    
     <div class="col-12 col-xl-7">
-        <div class="ad-card mb-3"><div class="head"><h3><i class="bi bi-car-front me-2"></i>1. Pilih Kendaraan</h3></div><div class="body">
-            <div class="pt-legend mb-3"><span style="--c:var(--pt-ok)">Tersedia (bisa dipilih)</span><span style="--c:var(--pt-bad)">Tidak tersedia</span><span style="--c:var(--pt-maint)">Perawatan</span></div>
-            <div class="row g-2" role="radiogroup" aria-label="Kendaraan">
-                <?php $__empty_1 = true; $__currentLoopData = $overview; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $v): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <div class="col-12 col-md-6">
-                        <label class="pt-pick d-block h-100 <?php echo e($v['is_available'] ? '' : 'disabled'); ?>">
-                            <input type="radio" name="vehicle_id" value="<?php echo e($v['id']); ?>" <?php if(! $v['is_available']): echo 'disabled'; endif; ?> <?php if($preselect === $v['id'] && $v['is_available']): echo 'checked'; endif; ?>>
-                            <?php echo $__env->make('portal._vehicle_card', ['v' => $v, 'link' => false], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-                        </label>
-                    </div>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                    <div class="col-12 text-muted">Administrator belum menambahkan kendaraan.</div>
-                <?php endif; ?>
+        
+        <div class="ad-card mb-3">
+            <div class="head"><h3><i class="bi bi-car-front me-2"></i>1. Pilih Kendaraan</h3></div>
+            <div class="body">
+                <div class="pt-legend mb-3">
+                    <span style="--c:var(--pt-ok)">Tersedia (bisa dipilih)</span>
+                    <span style="--c:var(--pt-bad)">Tidak tersedia</span>
+                    <span style="--c:var(--pt-maint)">Perawatan</span>
+                </div>
+                <div class="row g-2" role="radiogroup" aria-label="Kendaraan">
+                    <?php $__empty_1 = true; $__currentLoopData = $overview; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $v): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                        <div class="col-12 col-md-6">
+                            <label class="pt-pick d-block h-100 <?php echo e($v['is_available'] ? '' : 'disabled'); ?>">
+                                <input type="radio" name="vehicle_id" value="<?php echo e($v['id']); ?>" <?php if(! $v['is_available']): echo 'disabled'; endif; ?> <?php if($preselect === $v['id'] && $v['is_available']): echo 'checked'; endif; ?>>
+                                <?php echo $__env->make('portal._vehicle_card', ['v' => $v, 'link' => false], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                            </label>
+                        </div>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                        <div class="col-12 text-muted">Administrator belum menambahkan kendaraan.</div>
+                    <?php endif; ?>
+                </div>
+                <div class="invalid-feedback d-block" id="vehErr"></div>
             </div>
-            <div class="invalid-feedback d-block" id="vehErr"></div>
-        </div></div>
+        </div>
 
-        <div class="ad-card mb-3"><div class="head"><h3><i class="bi bi-calendar-event me-2"></i>2. Tanggal Ambil</h3></div><div class="body">
-            <label class="form-label" for="pickup_date">Tanggal pengambilan <span class="text-danger">*</span></label>
-            <input type="text" id="pickup_date" name="pickup_date" value="<?php echo e(now()->toDateString()); ?>" class="form-control js-date" data-min="today" <?php if($maxAdvanceDays > 0): ?> data-max-days="<?php echo e($maxAdvanceDays); ?>" <?php endif; ?> placeholder="Pilih tanggal" required>
-            <div class="invalid-feedback">Kolom ini wajib diisi</div>
-            <div class="form-text">Hanya tanggal, tanpa jam.<?php if($maxAdvanceDays > 0): ?> Maksimal <?php echo e($maxAdvanceDays); ?> hari ke depan.<?php endif; ?></div>
-        </div></div>
-
-        <div class="ad-card"><div class="head"><h3><i class="bi bi-card-text me-2"></i>4. Keperluan</h3></div><div class="body">
-            <div class="mb-3">
-                <label class="form-label" for="purpose">Keperluan <span class="text-danger">*</span></label>
-                <input id="purpose" name="purpose" class="form-control" maxlength="255" placeholder="Contoh: Instalasi jaringan di klien" required>
+        
+        <div class="ad-card mb-3">
+            <div class="head"><h3><i class="bi bi-calendar-event me-2"></i>2. Tanggal Ambil</h3></div>
+            <div class="body">
+                <label class="form-label" for="pickup_date">Tanggal pengambilan <span class="text-danger">*</span></label>
+                <input type="text" id="pickup_date" name="pickup_date" value="<?php echo e(now()->toDateString()); ?>" class="form-control js-date" data-min="today" <?php if($maxAdvanceDays > 0): ?> data-max-days="<?php echo e($maxAdvanceDays); ?>" <?php endif; ?> placeholder="Pilih tanggal" required>
                 <div class="invalid-feedback">Kolom ini wajib diisi</div>
+                <div class="form-text">Hanya tanggal, tanpa jam.<?php if($maxAdvanceDays > 0): ?> Maksimal <?php echo e($maxAdvanceDays); ?> hari ke depan.<?php endif; ?></div>
             </div>
-            <div class="mb-3"><label class="form-label" for="contact_phone">Nomor yang bisa dihubungi</label><input id="contact_phone" name="contact_phone" class="form-control" maxlength="30" inputmode="tel" value="<?php echo e($user->phone); ?>" placeholder="08xxxxxxxxxx"></div>
-            <div><label class="form-label" for="notes">Catatan</label><textarea id="notes" name="notes" rows="2" maxlength="1000" class="form-control" placeholder="Opsional"></textarea></div>
-        </div></div>
+        </div>
+
+        
+        <div class="ad-card mb-3 mb-xl-0">
+            <div class="head"><h3><i class="bi bi-card-text me-2"></i>4. Keperluan</h3></div>
+            <div class="body">
+                <div class="mb-3">
+                    <label class="form-label" for="purpose">Keperluan <span class="text-danger">*</span></label>
+                    <input id="purpose" name="purpose" class="form-control" maxlength="255" placeholder="Contoh: Instalasi jaringan di klien" required>
+                    <div class="invalid-feedback">Kolom ini wajib diisi</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="contact_phone">Nomor yang bisa dihubungi</label>
+                    <input id="contact_phone" name="contact_phone" class="form-control" maxlength="30" inputmode="tel" value="<?php echo e($user->phone); ?>" placeholder="08xxxxxxxxxx">
+                </div>
+                <div>
+                    <label class="form-label" for="notes">Catatan</label>
+                    <textarea id="notes" name="notes" rows="2" maxlength="1000" class="form-control" placeholder="Opsional"></textarea>
+                </div>
+            </div>
+        </div>
     </div>
 
+    
     <div class="col-12 col-xl-5">
-        <div class="ad-card mb-3"><div class="head"><h3><i class="bi bi-geo-alt me-2"></i>3. Tujuan</h3></div><div class="body">
-            <div class="mb-3 small"><b>Titik awal:</b> <i class="bi bi-building"></i> <?php echo e($office['name']); ?> <span class="text-muted">(tetap, diatur admin)</span></div>
-            <?php echo $__env->make('portal._place_picker', ['pid' => 'pp', 'office' => $office, 'frequent' => $frequent], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-        </div></div>
+        
+        <div class="ad-card mb-3">
+            <div class="head"><h3><i class="bi bi-geo-alt me-2"></i>3. Tujuan</h3></div>
+            <div class="body">
+                <div class="mb-3 small"><b>Titik awal:</b> <i class="bi bi-building"></i> <?php echo e($office['name']); ?> <span class="text-muted">(tetap, diatur admin)</span></div>
+                <?php echo $__env->make('portal._place_picker', ['pid' => 'pp', 'office' => $office, 'frequent' => $frequent], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+            </div>
+        </div>
 
-        <div class="ad-card"><div class="head"><h3>Ringkasan</h3></div><div class="body" id="bkSummary"></div></div>
+        
+        <div class="ad-card mb-3">
+            <div class="head"><h3>Ringkasan</h3></div>
+            <div class="body" id="bkSummary"></div>
+        </div>
+
+        
+        <div class="pt-sticky">
+            <button id="bkSubmit" type="submit" class="btn btn-primary btn-pt w-100 py-2 fs-6">
+                <i class="bi bi-send me-1"></i>Ajukan Peminjaman
+            </button>
+        </div>
     </div>
 </div>
-
-<div class="pt-sticky"><button id="bkSubmit" type="submit" class="btn btn-primary btn-pt w-100"><i class="bi bi-send me-1"></i>Ajukan Peminjaman</button></div>
 </form>
 <?php $__env->stopSection(); ?>
+
 <?php $__env->startPush('scripts'); ?>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="<?php echo e(asset('js/portal-place.js')); ?>?v=<?php echo e(filemtime(public_path('js/portal-place.js'))); ?>"></script>
@@ -95,40 +133,34 @@
     var isValid = true;
     var firstInvalidEl = null;
 
-    // Reset pesan error
     document.getElementById('vehErr').textContent = '';
     form.pickup_date.classList.remove('is-invalid');
     form.purpose.classList.remove('is-invalid');
 
-    // 1. Validasi Kendaraan
     if (!v) {
       isValid = false;
       document.getElementById('vehErr').textContent = 'Kolom ini wajib diisi. Silakan pilih salah satu kendaraan.';
       if (!firstInvalidEl) firstInvalidEl = document.querySelector('[role="radiogroup"]');
     }
 
-    // 2. Validasi Tanggal Ambil
     if (!form.pickup_date.value.trim()) {
       isValid = false;
       form.pickup_date.classList.add('is-invalid');
       if (!firstInvalidEl) firstInvalidEl = form.pickup_date;
     }
 
-    // 3. Validasi Keperluan
     if (!form.purpose.value.trim()) {
       isValid = false;
       form.purpose.classList.add('is-invalid');
       if (!firstInvalidEl) firstInvalidEl = form.purpose;
     }
 
-    // 4. Validasi Lokasi Tujuan
     if (!p) {
       isValid = false;
       PT.showError(err, 'Silakan pilih lokasi tujuan pada peta / pencarian.');
       if (!firstInvalidEl) firstInvalidEl = document.getElementById('pp');
     }
 
-    // Jika ada kolom kosong, layar akan otomatis bergeser (scroll) ke bagian atas yang belum diisi
     if (!isValid) {
       if (firstInvalidEl) {
         firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -137,7 +169,6 @@
       return;
     }
 
-    // Kirim data jika validasi lolos
     PT.busy(submit, true, 'Mengajukan…');
     PT.api('POST', '/bookings', { json: {
       vehicle_id: v.id, 
