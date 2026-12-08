@@ -84,7 +84,7 @@
                     <label for="email" class="form-label">Masukkan ID Karyawan</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                        <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email atau ID Karyawan" required autofocus autocomplete="username" autocapitalize="off" spellcheck="false">
+                        <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Masukkan ID Karyawan" required autofocus autocomplete="username" autocapitalize="off" spellcheck="false">
                     </div>
                 </div>
                 <div class="mb-3">

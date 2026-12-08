@@ -20,7 +20,7 @@
                         {{ $user->email }}@if($user->employee_id) · {{ $user->employee_id }}@endif
                     </div>
                     <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small mt-1">
-                        {{ ucfirst($user->role ?? 'Karyawan / Teknisi') }}
+                        {{ $user->role?->label() ?? 'Karyawan / Teknisi' }}
                     </span>
                 </div>
             </div>
